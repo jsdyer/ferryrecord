@@ -18,8 +18,8 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "BC Ferries reports actual round trips and vehicle capacity by route. A 2013 provincial briefing documents passenger-only services to Bowen Island.",
+    "mode": "mixed",
+    "detail": "BC Ferries operations reports supply route history. An optional lookup checks today’s sailings using an unofficial feed.",
     "cadence": "Weekly",
     "probes": [
       {

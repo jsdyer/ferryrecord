@@ -7,6 +7,7 @@
     <title>BC Ferries Route Service History · CoolCode</title>
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.mjs"></script>
+    <script type="module" src="./sailings.mjs"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ferryrecord/">
 </head>
@@ -22,6 +23,7 @@
           <p>
             Choose a route and quarter to see how many passengers it carried, how many round trips it made and how passenger counts changed from a year earlier.
           </p>
+          <p><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
         </div>
       </div>
     </header>
@@ -45,6 +47,31 @@
         <button type="button" id="csv">Download this route</button>
       </section>
       <p id="edition" role="status">Loading the published records…</p>
+      <section id="sailings" aria-labelledby="sailing-title">
+        <h2 id="sailing-title">Today’s sailings</h2>
+        <p>Check the sailing schedule and reported regular-vehicle deck fill in Pacific time. This lookup contacts the unofficial BC Ferries API. Use BC Ferries for booking and boarding decisions.</p>
+        <form class="controls">
+          <label class="wide">Direction
+            <select aria-label="Sailing direction">
+              <option value="TSASWB" data-official="TSA-SWB">Tsawwassen → Swartz Bay</option>
+              <option value="SWBTSA" data-official="SWB-TSA">Swartz Bay → Tsawwassen</option>
+              <option value="HSBNAN" data-official="HSB-NAN">Horseshoe Bay → Departure Bay</option>
+              <option value="NANHSB" data-official="NAN-HSB">Departure Bay → Horseshoe Bay</option>
+              <option value="TSADUK" data-official="TSA-DUK">Tsawwassen → Duke Point</option>
+              <option value="DUKTSA" data-official="DUK-TSA">Duke Point → Tsawwassen</option>
+              <option value="HSBBOW" data-official="HSB-BOW">Horseshoe Bay → Snug Cove</option>
+              <option value="HSBLNG" data-official="HSB-LNG">Horseshoe Bay → Langdale</option>
+              <option value="LNGHSB" data-official="LNG-HSB">Langdale → Horseshoe Bay</option>
+            </select>
+          </label>
+          <div><button type="submit">Check today’s sailings</button></div>
+        </form>
+        <p id="sailing-status" role="status"></p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Today’s sailings">
+          <table hidden><thead><tr><th scope="col">Scheduled</th><th scope="col">Departed</th><th scope="col">Vessel</th><th scope="col">Status</th><th scope="col">Regular-vehicle deck</th></tr></thead><tbody></tbody></table>
+        </div>
+        <p><a id="sailing-official" href="https://www.bcferries.com/current-conditions">Official BC Ferries current conditions</a></p>
+      </section>
       <section id="bowen" hidden>
         <h2>Passenger ferries to Bowen in 2013</h2>
         <p>

@@ -8,6 +8,7 @@ Choose a BC Ferries route and compare its activity with the same quarter a year 
 
 <!-- coolcode:guide -->
 On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857.
+Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading.
 <!-- /coolcode:guide -->
 
 [Browse quarterly service figures by ferry route](https://coolcode.ca/ferryrecord/routes/). Each data build publishes the observation history, original source links and a project sitemap from the checked-in edition.
@@ -42,3 +43,7 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Today’s sailings
+
+The live panel sends a GET request to the [unofficial BC Ferries API](https://github.com/samuel-pratt/bc-ferries-api) only when the visitor clicks the lookup button. It reads one public capacity feed and selects the direction locally. Stale readings, missing capacity and past sailings show as unavailable. The panel links directly to the operator’s current conditions for safety notices, availability and planning.
