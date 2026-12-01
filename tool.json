@@ -1,7 +1,7 @@
 {
   "id": "ferryrecord",
   "title": "Ferry Record",
-  "description": "Trace service on a BC ferry route, compare quarters and read the original operations reports.",
+  "description": "Compare service on BC ferry routes or find official sailing updates for three crossings in Atlantic Canada and BC.",
   "category": "places",
   "tags": [
     "BC Ferries",
@@ -19,7 +19,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "BC Ferries operations reports supply route history. An optional lookup checks today’s sailings using an unofficial feed.",
+    "detail": "BC Ferries operations reports supply route history. An optional lookup uses an unofficial BC feed. A separate guide links to Marine Atlantic, Bay Ferries and BC Ferries for sailing status.",
     "cadence": "Weekly",
     "probes": [
       {

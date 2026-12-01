@@ -4,6 +4,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from xml.etree import ElementTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import ROOT, build, metadata
 
@@ -33,6 +34,18 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_published_sailing_guide_is_linked_and_indexed_once(self):
+        build(self.root)
+        dist = self.root / "dist"
+        path = "routes/sailing-status/"
+        canonical = f"https://coolcode.ca/ferryrecord/{path}"
+        self.assertIn(f'href="./{path}"', (dist / "index.html").read_text())
+        self.assertIn(f'href="{canonical}"', (dist / "routes/index.html").read_text())
+        guide = (dist / path / "index.html").read_text()
+        self.assertIn(f'rel="canonical" href="{canonical}"', guide)
+        urls = ElementTree.parse(dist / "sitemap.xml").findall(".//{*}loc")
+        self.assertEqual(sum(node.text == canonical for node in urls), 1)
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

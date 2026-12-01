@@ -39,9 +39,12 @@ def publish_profiles(stage, tool):
                  + ' · ' + link(q["url"] + "#page=" + str(q["paxPage"]), "BC Ferries passenger counts") + '</p>')
         if code == '08':
             body += '<p>' + link(tool["url"] + "#bowen", "Read the historical Bowen Island passenger-only service records") + '</p>'
+        if code == "01":
+            body += '<p>' + link('../sailing-status/#vancouver-island', 'Open BC Ferries departures in either direction') + '</p>'
         if code in {"01", "02", "03", "08", "30"}:
             body += '<p>' + link(tool["url"] + "#sailings", "Check today’s sailings in supported directions") + '</p>'
         body += '<p>' + link('/ferrycountss/', 'Explore Halifax harbour ferry and Vancouver SeaBus boarding counts') + '</p>'
         records.append((code, f"Route {code} · {name}", title, intro, body))
     publish(stage, tool, "routes", "BC Ferries passenger counts and round trips by route",
-            "Choose a route for the operator’s quarterly passenger counts, round trips and vehicle capacity figures.", records)
+            "Choose a route for the operator’s quarterly passenger counts, round trips and vehicle capacity figures.", records,
+            guide=("sailing-status", "Check ferry sailing status in Atlantic Canada and British Columbia"))

@@ -59,6 +59,19 @@ def main():
                 assert "Route 13" in page.locator("#finding").inner_text()
                 assert page.locator("#quarter").input_value() in page.locator("#finding").inner_text()
                 assert page.locator("#finding").bounding_box()["y"] < 844
+                guide = browser.new_page(java_script_enabled=False, viewport={"width": 390, "height": 844})
+                guide.goto(root)
+                guide.get_by_role("link", name="Check a sailing").click()
+                assert guide.url.endswith("/routes/sailing-status/")
+                for crossing, section in [("North Sydney, NS ↔ Port aux Basques, NL", "newfoundland"),
+                                          ("Saint John, NB ↔ Digby, NS", "bay-of-fundy"),
+                                          ("Tsawwassen, BC ↔ Swartz Bay, BC", "vancouver-island")]:
+                    guide.get_by_role("link", name=crossing).click()
+                    assert guide.url.endswith("#" + section)
+                    assert guide.locator("#" + section + " h2").is_visible()
+                assert guide.locator('#vancouver-island a[href$="/TSA-SWB"]').count() == 1
+                assert guide.locator('#vancouver-island a[href$="/SWB-TSA"]').count() == 1
+                assert guide.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source records, filters, CSV download and mobile layout")

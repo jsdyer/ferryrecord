@@ -34,10 +34,10 @@ def page(url, title, intro, navigation, body):
 <main id="main"><h1>{escape(title)}</h1><p>{escape(intro)}</p>{body}</main></body></html>"""
 
 
-def publish(stage, tool, folder, directory_title, directory_intro, records):
+def publish(stage, tool, folder, directory_title, directory_intro, records, *, guide=None):
     root = "https://coolcode.ca" + tool["url"]
     directory = stage / folder
-    directory.mkdir()
+    directory.mkdir(exist_ok=True)
     directory_url = root + folder + "/"
     root_link = link(root, tool["title"])
     nav = root_link + " " + link(directory_url, directory_title)
@@ -55,6 +55,13 @@ def publish(stage, tool, folder, directory_title, directory_intro, records):
     if not entries:
         raise ValueError(f"No publishable results for {tool['id']}")
     body = '<ul>' + '\n'.join(entries) + '</ul>'
+    if guide:
+        key, label = guide
+        if not (directory / key / "index.html").is_file():
+            raise ValueError(f"Missing route guide: {key}")
+        guide_url = directory_url + key + "/"
+        body += "<h2>Planning a crossing</h2><p>" + link(guide_url, label) + "</p>"
+        urls.append(guide_url)
     (directory / "index.html").write_text(page(directory_url, directory_title, directory_intro, root_link, body), encoding="utf-8")
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in urls:
