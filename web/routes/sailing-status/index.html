@@ -3,9 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Ferry sailing status by route in Atlantic Canada and BC · CoolCode</title>
-    <meta name="description" content="Check ferry departures and service notices for North Sydney–Port aux Basques, Saint John–Digby and Tsawwassen–Swartz Bay. Pick a crossing to find the operator’s latest update.">
+    <title>Canadian ferry schedules and service updates by crossing · CoolCode</title>
+    <meta name="description" content="Find ferry schedules, crossing locations and the operator’s latest notices for selected routes in eight provinces, from Prince Edward Island to British Columbia.">
     <link rel="canonical" href="https://coolcode.ca/ferryrecord/routes/sailing-status/">
+    <script type="module" src="../../crossing-search.mjs"></script>
     <link rel="stylesheet" href="../../style.css">
   </head>
   <body>
@@ -13,18 +14,31 @@
       <div class="wrap">
         <nav aria-label="Site"><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../../">Ferry Record</a></nav>
         <div class="mast">
-          <h1>Check a ferry sailing</h1>
-          <p>Choose a crossing to see departures, delays and cancellations on the ferry operator’s own site.</p>
+          <h1>Find a Canadian ferry crossing</h1>
+          <p>Look up a crossing by terminal, highway or province. Open the operator’s own timetable or service bulletin before you leave.</p>
         </div>
       </div>
     </header>
     <main class="wrap">
       <section aria-labelledby="choose">
         <h2 id="choose">Which crossing are you taking?</h2>
-        <ul>
-          <li><a href="#newfoundland">North Sydney, NS ↔ Port aux Basques, NL</a></li>
-          <li><a href="#bay-of-fundy">Saint John, NB ↔ Digby, NS</a></li>
-          <li><a href="#vancouver-island">Tsawwassen, BC ↔ Swartz Bay, BC</a></li>
+        <p>Browse regional guides for <!-- province-links -->.</p>
+        <form id="crossing-filters" class="controls" hidden>
+          <label class="wide">Terminal, crossing or highway<input id="crossing-query" type="search" placeholder="e.g. Lévis or Highway 42"></label>
+          <label>Province<select id="crossing-province" aria-label="Province">
+            <option value="">All provinces</option><option value="BC">British Columbia</option>
+            <option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option>
+            <option value="NS">Nova Scotia</option><option value="ON">Ontario</option>
+            <option value="PE">Prince Edward Island</option><option value="QC">Québec</option><option value="SK">Saskatchewan</option>
+          </select></label>
+          <button type="reset">Clear filters</button>
+        </form>
+        <p id="crossing-count" role="status"></p>
+        <ul id="crossing-list" class="sources">
+          <li data-regions="NS NL" data-keywords="Marine Atlantic Newfoundland Nova Scotia"><a href="#newfoundland">North Sydney, NS ↔ Port aux Basques, NL</a></li>
+          <li data-regions="NB NS" data-keywords="Bay Ferries Fundy Rose New Brunswick Nova Scotia"><a href="#bay-of-fundy">Saint John, NB ↔ Digby, NS</a></li>
+          <li data-regions="BC" data-keywords="Vancouver Victoria British Columbia BC Ferries"><a href="#vancouver-island">Tsawwassen, BC ↔ Swartz Bay, BC</a></li>
+          <!-- crossing-links -->
         </ul>
       </section>
       <section id="newfoundland" aria-labelledby="newfoundland-title">

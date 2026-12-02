@@ -72,6 +72,18 @@ def main():
                 assert guide.locator('#vancouver-island a[href$="/TSA-SWB"]').count() == 1
                 assert guide.locator('#vancouver-island a[href$="/SWB-TSA"]').count() == 1
                 assert guide.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                guide.get_by_role("link", name="Saskatchewan", exact=True).click()
+                assert guide.locator("#riverhurst-ferry").is_visible()
+                assert guide.get_by_role("link", name="Highway Hotline crossing status").count() == 1
+                assert guide.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.goto(root + "routes/sailing-status/")
+                page.get_by_label("Province", exact=True).select_option("NS")
+                assert page.locator("#crossing-count").inner_text() == "3 crossings"
+                page.get_by_role("button", name="Clear filters").click()
+                page.get_by_label("Terminal, crossing or highway").fill("levis")
+                page.get_by_role("link", name="Québec City and Lévis").click()
+                assert page.url.endswith("/quebec/#quebec-levis")
+                assert page.get_by_role("link", name="Québec City–Lévis schedule").is_visible()
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source records, filters, CSV download and mobile layout")

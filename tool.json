@@ -1,7 +1,7 @@
 {
   "id": "ferryrecord",
   "title": "Ferry Record",
-  "description": "Compare service on BC ferry routes or find official sailing updates for three crossings in Atlantic Canada and BC.",
+  "description": "Compare quarterly service on BC Ferries routes and find operator schedules and service updates for selected crossings in eight Canadian provinces.",
   "category": "places",
   "tags": [
     "BC Ferries",
@@ -10,7 +10,13 @@
     "Horseshoe Bay",
     "ferry",
     "operations",
-    "transit"
+    "transit",
+    "ferry schedules",
+    "Ontario",
+    "Québec",
+    "Saskatchewan",
+    "Prince Edward Island",
+    "Marine Atlantic"
   ],
   "icon": "route",
   "url": "/ferryrecord/",
@@ -19,7 +25,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "BC Ferries operations reports supply route history. An optional lookup uses an unofficial BC feed. A separate guide links to Marine Atlantic, Bay Ferries and BC Ferries for sailing status.",
+    "detail": "BC Ferries reports supply quarterly route history. The optional BC sailing lookup uses an unofficial feed. The crossing finder links to official ferry schedules and service updates in eight provinces.",
     "cadence": "Weekly",
     "probes": [
       {

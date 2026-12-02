@@ -34,7 +34,7 @@ def page(url, title, intro, navigation, body):
 <main id="main"><h1>{escape(title)}</h1><p>{escape(intro)}</p>{body}</main></body></html>"""
 
 
-def publish(stage, tool, folder, directory_title, directory_intro, records, *, guide=None):
+def publish(stage, tool, folder, directory_title, directory_intro, records, *, guide=None, extra_urls=()):
     root = "https://coolcode.ca" + tool["url"]
     directory = stage / folder
     directory.mkdir(exist_ok=True)
@@ -64,7 +64,7 @@ def publish(stage, tool, folder, directory_title, directory_intro, records, *, g
         urls.append(guide_url)
     (directory / "index.html").write_text(page(directory_url, directory_title, directory_intro, root_link, body), encoding="utf-8")
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for url in urls:
+    for url in urls + list(extra_urls):
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(stage / "sitemap.xml", encoding="utf-8", xml_declaration=True)

@@ -3,6 +3,7 @@ from html import escape
 import json
 from urllib.parse import urlencode
 from result_pages import link, publish, table
+from sailing_guides import publish_guides
 
 
 def number(value):
@@ -47,4 +48,5 @@ def publish_profiles(stage, tool):
         records.append((code, f"Route {code} · {name}", title, intro, body))
     publish(stage, tool, "routes", "BC Ferries passenger counts and round trips by route",
             "Choose a route for the operator’s quarterly passenger counts, round trips and vehicle capacity figures.", records,
-            guide=("sailing-status", "Check ferry sailing status in Atlantic Canada and British Columbia"))
+            guide=("sailing-status", "Find ferry schedules and operator updates by crossing"),
+            extra_urls=publish_guides(stage, tool) + ["https://coolcode.ca" + tool["url"]])

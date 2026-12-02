@@ -254,3 +254,10 @@ ul.sources li {
     font-size: 1rem;
   }
 }
+
+#crossing-filters[hidden] {
+  display: none;
+}
+#crossing-filters {
+  align-items: end;
+}

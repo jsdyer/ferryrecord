@@ -9,7 +9,7 @@ Choose a BC Ferries route and compare its activity with the same quarter a year 
 <!-- coolcode:guide -->
 On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857.
 Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading.
-For North Sydney–Port aux Basques, Saint John–Digby or Tsawwassen–Swartz Bay, choose your departure port in the sailing guide to reach the operator’s schedule and service notices.
+Search the ferry guide by port, province or highway. Try Highway 42 for the Riverhurst ferry or Caribou for the crossing to Prince Edward Island.
 <!-- /coolcode:guide -->
 
 [Browse quarterly service figures by ferry route](https://coolcode.ca/ferryrecord/routes/). Each data build publishes the observation history, original source links and a project sitemap from the checked-in edition.
@@ -47,7 +47,7 @@ This is an interim mitigation, not a scheduling guarantee: GitHub does not docum
 
 ## Ferry sailing status by route
 
-[Check a ferry sailing](https://coolcode.ca/ferryrecord/routes/sailing-status/). The guide works without JavaScript. Marine Atlantic publishes separate passenger timetable tabs and affected departures in its advisories. Bay Ferries lists MV Fundy Rose sailings by departure port in Atlantic time. BC Ferries publishes a conditions board for each direction. The guide links directly to the operators and makes no background requests.
+[Check a ferry sailing](https://coolcode.ca/ferryrecord/routes/sailing-status/). The guide works without JavaScript. Marine Atlantic publishes separate passenger timetable tabs and affected departures in its advisories. Bay Ferries lists MV Fundy Rose sailings by departure port in Atlantic time. BC Ferries publishes a conditions board for each direction. The guide also covers Ontario’s Wolfe Island, Glenora and Chi-Cheemaun services, three Québec crossings, Northumberland Ferries between Nova Scotia and PEI, and all 12 provincial ferries plus the Wollaston Lake Barge in Saskatchewan. The provincial pages and all crossing links work offline after the build; timetables and operating status open on the publisher’s site. The manually reviewed crossing references in `web/data/sailing-guide.json` are independent of the weekly BC operating data. Search matches terminals, highways and descriptions locally, with either end of an interprovincial crossing matching its province filter.
 
 [Marine Atlantic travel advisories](https://www.marineatlantic.ca/travel-advisory) · [Bay Ferries sailing status](https://www.ferries.ca/nb-ns-ferry) · [BC Ferries current conditions](https://www.bcferries.com/current-conditions)
 

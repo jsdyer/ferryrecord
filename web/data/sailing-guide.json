@@ -1,0 +1,317 @@
+[
+  {
+    "code": "ON",
+    "name": "Ontario",
+    "slug": "ontario",
+    "title": "Ontario ferry schedules and service updates",
+    "intro": "Find the Wolfe Island, Glenora and Chi-Cheemaun crossings by departure point. Ontario publishes the planned timetables for its two year-round eastern routes. The Chi-Cheemaun has a seasonal sailing calendar.",
+    "note": "On the Ontario 511 map, select Ferry Services to check the published operating status. A timetable gives planned departures, including on days when a service notice changes the crossing.",
+    "links": [
+      [
+        "Ontario 511 ferry services map",
+        "https://511on.ca/"
+      ]
+    ],
+    "records": [
+      {
+        "id": "wolfe-island",
+        "name": "Kingston and Wolfe Island",
+        "area": "Kingston waterfront and Marysville",
+        "detail": "On the provincial timetable use the column for the dock you are leaving. The Kingston terminal is at 295 Ontario Street. The island terminal is in Marysville.",
+        "links": [
+          [
+            "Wolfe Island timetable and boarding locations",
+            "https://www.ontario.ca/page/ferry-services"
+          ]
+        ]
+      },
+      {
+        "id": "glenora",
+        "name": "Glenora and Adolphustown",
+        "area": "Prince Edward County and the Highway 33 corridor",
+        "detail": "The provincial ferry page lists the Glenora departure pattern and the return pattern from Adolphustown. Check which side of the crossing you are approaching before reading the times.",
+        "links": [
+          [
+            "Glenora timetable and seasonal service",
+            "https://www.ontario.ca/page/ferry-services"
+          ]
+        ]
+      },
+      {
+        "id": "chi-cheemaun",
+        "name": "Tobermory and South Baymouth",
+        "area": "Bruce Peninsula and Manitoulin Island",
+        "detail": "The MS Chi-Cheemaun operates seasonally across Georgian Bay. Select the sailing season and your departure port on the Owen Sound Transportation Company route page.",
+        "links": [
+          [
+            "Chi-Cheemaun sailing season, schedule and fares",
+            "https://www.ontarioferries.com/routes/tobermory-manitoulin-island-ferry"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "code": "QC",
+    "name": "Québec",
+    "slug": "quebec",
+    "title": "Québec ferry schedules by departure port",
+    "intro": "Look up three Société des traversiers du Québec crossings by terminal. Each route calendar gives departures for both directions and a printable timetable.",
+    "note": "Select the date of departure on the operator’s route calendar. For a late trip, look for the overnight departures following the daytime list.",
+    "links": [],
+    "records": [
+      {
+        "id": "quebec-levis",
+        "name": "Québec City and Lévis",
+        "area": "Québec City waterfront and the south shore",
+        "detail": "STQ lists a crossing of approximately 12 minutes. The operator takes no reservations for this ferry. Choose the Québec or Lévis departures on the timetable.",
+        "links": [
+          [
+            "Québec City–Lévis schedule",
+            "https://www.traversiers.com/en/our-ferries/quebec-city-levis-ferry/schedule"
+          ]
+        ]
+      },
+      {
+        "id": "sorel-tracy",
+        "name": "Sorel-Tracy and Saint-Ignace-de-Loyola",
+        "area": "St. Lawrence River at Sorel-Tracy",
+        "detail": "The operator lists approximately 12 minutes for the crossing. Its printed timetable separates weekday and weekend sailings and lists the terminal addresses on both shores.",
+        "links": [
+          [
+            "Sorel-Tracy–Saint-Ignace-de-Loyola schedule",
+            "https://www.traversiers.com/en/our-ferries/sorel-tracy-saint-ignace-de-loyola-ferry/schedule"
+          ],
+          [
+            "Terminal addresses",
+            "https://www.traversiers.com/en/our-ferries/sorel-tracy-saint-ignace-de-loyola-ferry/contact-information"
+          ]
+        ]
+      },
+      {
+        "id": "tadoussac",
+        "name": "Tadoussac and Baie-Sainte-Catherine",
+        "area": "Route 138 at the Saguenay Fjord",
+        "detail": "Choose the departure shore to read the timetable for Route 138. STQ also lists the vehicle types it accepts on this crossing.",
+        "links": [
+          [
+            "Tadoussac–Baie-Sainte-Catherine schedule",
+            "https://www.traversiers.com/en/our-ferries/tadoussac-baie-sainte-catherine-ferry/schedule"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "code": "PE",
+    "name": "Prince Edward Island",
+    "slug": "prince-edward-island",
+    "title": "Wood Islands and Caribou ferry schedule and sailing status",
+    "intro": "Find Northumberland Ferries departures between Wood Islands, Prince Edward Island, and Caribou near Pictou, Nova Scotia. The operator gives about 75 minutes for the crossing.",
+    "note": "Match the date to the published sailing season before planning a connection. The status board labels departures by terminal and identifies revised or cancelled crossings.",
+    "links": [
+      [
+        "Northumberland Ferries sailing status",
+        "https://www.ferries.ca/ns-pei-ferry"
+      ],
+      [
+        "Travel advisories",
+        "https://www.ferries.ca/travel-advisories"
+      ]
+    ],
+    "records": [
+      {
+        "id": "wood-islands-caribou",
+        "name": "Wood Islands and Caribou",
+        "area": "Prince Edward Island and Nova Scotia",
+        "detail": "For a trip to PEI, use the Caribou departures. For a trip to Nova Scotia, use the Wood Islands departures. The timetable lists separate check-in instructions for vehicles and foot passengers.",
+        "links": [
+          [
+            "Wood Islands and Caribou timetable and check-in",
+            "https://www.ferries.ca/ns-pei-ferry/schedule"
+          ]
+        ],
+        "regions": [
+          "PE",
+          "NS"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SK",
+    "name": "Saskatchewan",
+    "slug": "saskatchewan",
+    "title": "Saskatchewan ferry crossings and Highway Hotline status",
+    "intro": "Browse the province’s 12 ferries and the Wollaston Lake Barge. Find the approach road or nearby town, then check the Highway Hotline for the crossing’s operating status.",
+    "note": "Saskatchewan’s ferry season generally runs from spring to freeze-up. Water levels affect operating dates and vehicle weight limits. On the Highway Hotline, match the crossing name and read the status, weight restriction and last update.",
+    "links": [
+      [
+        "Highway Hotline crossing status",
+        "https://hotline.gov.sk.ca/list/pois/ferryterminals"
+      ],
+      [
+        "Provincial ferry directory",
+        "https://www.saskatchewan.ca/residents/transportation/ferry-crossings"
+      ]
+    ],
+    "records": [
+      {
+        "id": "cecil-ferry",
+        "name": "Cecil Ferry",
+        "area": "East of Prince Albert",
+        "detail": "The approaches connect highways 55 and 302.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/cecil-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "clarkboro-ferry",
+        "name": "Clarkboro Ferry",
+        "area": "Warman and Aberdeen",
+        "detail": "The crossing is on the South Saskatchewan River northeast of Saskatoon.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/clarkboro-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "estuary-ferry",
+        "name": "Estuary Ferry",
+        "area": "North of Estuary",
+        "detail": "This South Saskatchewan River crossing is north of Highway 32 in southwestern Saskatchewan.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/estuary-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "fenton-ferry",
+        "name": "Fenton Ferry",
+        "area": "Southeast of Prince Albert",
+        "detail": "Approach the South Saskatchewan River crossing from highways 25 and 3.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/fenton-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "hague-ferry",
+        "name": "Hague Ferry",
+        "area": "Between Saskatoon and Prince Albert",
+        "detail": "The ferry crosses the South Saskatchewan River east of Highway 11.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/hague-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "lancer-ferry",
+        "name": "Lancer Ferry",
+        "area": "North of Lancer",
+        "detail": "This crossing northwest of Swift Current connects the grid roads between highways 30 and 32.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/lancer-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "lemsford-ferry",
+        "name": "Lemsford Ferry",
+        "area": "North of Lemsford",
+        "detail": "Follow the grid road north of Lemsford from the Highway 32 corridor.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/lemsford-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "paynton-ferry",
+        "name": "Paynton Ferry",
+        "area": "North of Paynton",
+        "detail": "The North Saskatchewan River crossing connects the Highway 16 and Highway 26 corridors northwest of the Battlefords.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/paynton-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "riverhurst-ferry",
+        "name": "Riverhurst Ferry",
+        "area": "Highway 42 at Lake Diefenbaker",
+        "detail": "The province lists departures on the hour from the east shore and on the half hour from the west shore, with overnight trips on demand during the operating season.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/riverhurst-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "st-laurent-ferry",
+        "name": "St. Laurent Ferry",
+        "area": "East of Duck Lake",
+        "detail": "Cross the South Saskatchewan River between highways 11 and 225, south of Prince Albert.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/st-laurent-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "weldon-ferry",
+        "name": "Weldon Ferry",
+        "area": "North of Weldon",
+        "detail": "The approaches connect highways 3 and 302 east of Prince Albert.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/weldon-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "wingard-ferry",
+        "name": "Wingard Ferry",
+        "area": "East of Marcelin",
+        "detail": "The North Saskatchewan River crossing sits between highways 40 and 11 southwest of Prince Albert.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/wingard-ferry"
+          ]
+        ]
+      },
+      {
+        "id": "wollaston-lake-barge",
+        "name": "Wollaston Lake Barge",
+        "area": "Wollaston Lake and Highway 905",
+        "detail": "Hatchet Lake Denesuline First Nation operates the barge under contract. Pre-booking is required. The provincial crossing page lists the booking phone numbers.",
+        "links": [
+          [
+            "Hours and crossing details",
+            "https://www.saskatchewan.ca/residents/transportation/ferry-crossings/wollaston-lake-barge"
+          ]
+        ]
+      }
+    ]
+  }
+]

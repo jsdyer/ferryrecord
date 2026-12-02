@@ -47,6 +47,26 @@ class BuildTests(unittest.TestCase):
         urls = ElementTree.parse(dist / "sitemap.xml").findall(".//{*}loc")
         self.assertEqual(sum(node.text == canonical for node in urls), 1)
 
+    def test_all_provincial_crossings_have_an_indexed_page_and_anchor(self):
+        build(self.root)
+        dist = self.root / "dist"
+        path = "routes/sailing-status/"
+        guide = (dist / path / "index.html").read_text()
+        sitemap = [entry.text for entry in ElementTree.parse(dist / "sitemap.xml").findall(".//{*}loc")]
+        self.assertEqual(len(sitemap), len(set(sitemap)))
+        provinces = json.loads((dist / "data/sailing-guide.json").read_text())
+        for province in provinces:
+            relative = path + province["slug"] + "/"
+            canonical = "https://coolcode.ca/ferryrecord/" + relative
+            self.assertIn(canonical, sitemap)
+            page = (dist / relative / "index.html").read_text()
+            self.assertIn(f'rel="canonical" href="{canonical}"', page)
+            for row in province["records"]:
+                self.assertIn(f'id="{row["id"]}"', page)
+                self.assertIn(f'href="{province["slug"]}/#{row["id"]}"', guide)
+                for _, source in row["links"]:
+                    self.assertIn(f'href="{source}"', page)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)
