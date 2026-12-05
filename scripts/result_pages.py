@@ -24,14 +24,15 @@ def table(caption, headings, rows):
             f'<tbody>{"".join(body)}</tbody></table>')
 
 
-def page(url, title, intro, navigation, body):
+def page(url, title, intro, navigation, body, prefix):
     return f"""<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · CoolCode</title><meta name="description" content="{escape(intro, quote=True)}">
-<link rel="canonical" href="{escape(url, quote=True)}"><link rel="stylesheet" href="/assets/desk.css">
-<link rel="icon" href="/favicon.svg"></head><body><a class="skip" href="#main">Skip to results</a>
-<header><div class="bar"><a class="brand" href="/">CoolCode.ca</a><nav>{navigation}</nav></div></header>
-<main id="main"><h1>{escape(title)}</h1><p>{escape(intro)}</p>{body}</main></body></html>"""
+<link rel="canonical" href="{escape(url, quote=True)}"><link rel="stylesheet" href="{prefix}style.css">
+<link rel="icon" type="image/svg+xml" href="{prefix}ferry.svg"></head><body class="record"><a class="skip" href="#main">Skip to results</a>
+<header><div class="wrap"><nav><a href="https://coolcode.ca/">CoolCode.ca</a>{navigation}</nav>
+<div class="mast"><h1>{escape(title)}</h1><p>{escape(intro)}</p></div></div></header>
+<main class="wrap" id="main">{body}</main></body></html>"""
 
 
 def publish(stage, tool, folder, directory_title, directory_intro, records, *, guide=None, extra_urls=()):
@@ -49,7 +50,7 @@ def publish(stage, tool, folder, directory_title, directory_intro, records, *, g
         target = directory / key
         target.mkdir()  # Collisions must fail the build, never replace a different record.
         url = directory_url + key + "/"
-        (target / "index.html").write_text(page(url, title, intro, nav, body), encoding="utf-8")
+        (target / "index.html").write_text(page(url, title, intro, nav, body, "../../"), encoding="utf-8")
         urls.append(url)
         entries.append("<li>" + link(url, label) + "</li>")
     if not entries:
@@ -62,7 +63,7 @@ def publish(stage, tool, folder, directory_title, directory_intro, records, *, g
         guide_url = directory_url + key + "/"
         body += "<h2>Planning a crossing</h2><p>" + link(guide_url, label) + "</p>"
         urls.append(guide_url)
-    (directory / "index.html").write_text(page(directory_url, directory_title, directory_intro, root_link, body), encoding="utf-8")
+    (directory / "index.html").write_text(page(directory_url, directory_title, directory_intro, root_link, body, "../"), encoding="utf-8")
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in urls + list(extra_urls):
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url

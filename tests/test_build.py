@@ -1,4 +1,5 @@
 import json
+from html.parser import HTMLParser
 from pathlib import Path
 import shutil
 import sys
@@ -66,6 +67,20 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(f'href="{province["slug"]}/#{row["id"]}"', guide)
                 for _, source in row["links"]:
                     self.assertIn(f'href="{source}"', page)
+
+    def test_each_page_resolves_the_same_ferry_icon(self):
+        class Icons(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == "link" and attrs.get("rel") == "icon":
+                    icons.append((page.parent / attrs["href"]).resolve())
+        build(self.root)
+        dist = self.root / "dist"
+        self.assertTrue((dist / "ferry.svg").is_file())
+        for page in dist.rglob("*.html"):
+            icons = []
+            Icons().feed(page.read_text())
+            self.assertEqual(icons, [(dist / "ferry.svg").resolve()], str(page))
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

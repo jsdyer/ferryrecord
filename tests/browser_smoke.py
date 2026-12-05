@@ -35,6 +35,18 @@ def main():
                 page.locator("#quarter").select_option("2026-06-30")
                 assert "387,857" in page.locator("#facts").inner_text()
                 assert "374,200" in page.locator("#finding").inner_text()
+                assert "13,657 more" in page.locator("#finding").inner_text()
+                assert page.locator("#bars button.previous").get_attribute("value") == "2025-06-30"
+                page.locator("#bars button.previous").press("Enter")
+                assert page.locator("#quarter").input_value() == "2025-06-30"
+                assert page.locator("#bars [aria-pressed=true]").count() == 1
+                assert "2025-06-30" in page.locator("#history tr.chosen").inner_text()
+                href = page.locator("#share").get_attribute("href")
+                page.goto(href)
+                page.locator("#explore").wait_for()
+                assert page.locator("#route").input_value() == "08"
+                assert page.locator("#quarter").input_value() == "2025-06-30"
+                page.locator("#quarter").select_option("2026-06-30")
                 page.locator("#route").select_option("13")
                 assert "Unreported" in page.locator("#facts").inner_text()
                 page.locator("#route").select_option("08")
@@ -51,7 +63,10 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 root = f"http://127.0.0.1:{server.server_port}/ferryrecord/"
+                page.set_viewport_size({"width": 320, "height": 800})
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 page.goto(root + "routes/13/")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 href = page.locator('a[href*="?route="]').get_attribute("href")
                 page.goto(root + "?" + urlsplit(href).query)
                 page.locator("#explore").wait_for()

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="{{DESCRIPTION}}" />
     <title>BC Ferries Route History and Canadian Ferry Schedules · CoolCode</title>
+    <meta name="theme-color" content="#092e46" />
+    <link rel="icon" type="image/svg+xml" href="./ferry.svg" />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.mjs"></script>
     <script type="module" src="./sailings.mjs"></script>
@@ -14,37 +16,51 @@
   <body>
     <header>
       <div class="wrap">
-        <nav>
-          <a href="https://coolcode.ca/">CoolCode.ca</a
-          ><a href="./routes/">BC route history</a><a href="./routes/sailing-status/">Check a sailing</a>
+        <nav aria-label="Site">
+          <a href="https://coolcode.ca/">CoolCode.ca</a>
+          <a href="./routes/">BC route history</a>
+          <a href="#sailings">Today’s BC sailings</a>
+          <a href="./routes/sailing-status/">Check a sailing</a>
         </nav>
-        <div class="mast">
-          <h1>Track a BC Ferries route over time</h1>
-          <p>
-            Choose a route and quarter to see how many passengers it carried, how many round trips it made and how passenger counts changed from a year earlier.
-          </p>
-          <p><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+        <div class="mast home">
+          <h1>Ferry Record</h1>
+          <p>Explore BC Ferries passenger traffic by quarter, check departures or find a crossing elsewhere in Canada.</p>
+          <noscript>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></noscript>
         </div>
       </div>
     </header>
     <main class="wrap">
       <section id="explore" aria-label="Route history" hidden>
-        <p id="finding" class="feature" role="status"></p>
-        <div class="controls">
-          <label class="wide">Route<select id="route"></select></label
-          ><label>Quarter ending<select id="quarter"></select></label>
+        <div class="terminal">
+          <div class="ticket">
+            <div class="controls">
+              <label>BC Ferries route<select id="route"></select></label>
+              <label>Quarter ending<select id="quarter"></select></label>
+            </div>
+            <div class="board">
+              <span id="route-number"></span>
+              <h2 id="route-name"></h2>
+              <p id="finding" role="status"></p>
+              <div id="facts" class="facts"></div>
+            </div>
+            <div class="ticket-foot"><a id="share">Link to this quarter</a><a href="#history-title">All measures ↓</a></div>
+          </div>
+          <div class="trends">
+            <h2>Passengers by quarter</h2>
+            <p>Select a quarter to compare it with the same period one year earlier. Each bar starts at zero.</p>
+            <div id="bars" role="group" aria-label="Select a quarter by its end date"></div>
+            <p id="chart-summary"></p>
+          </div>
         </div>
-        <div id="facts" class="facts"></div>
         <p id="original"></p>
-        <div
-          class="scroll"
-          tabindex="0"
-          role="region"
-          aria-label="Route figures by quarter"
-        >
+        <div class="actions">
+          <h2 id="history-title">Quarterly route reports</h2>
+          <button type="button" id="csv">Download this route</button>
+        </div>
+        <p>AEQs measure vehicle space in car equivalents. Deck use covers the entire quarter. A round trip can include a half trip.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Route figures by quarter">
           <table id="history" aria-label="Route figures by quarter"></table>
         </div>
-        <button type="button" id="csv">Download this route</button>
       </section>
       <p id="edition" role="status">Loading the published records…</p>
       <section id="sailings" aria-labelledby="sailing-title">

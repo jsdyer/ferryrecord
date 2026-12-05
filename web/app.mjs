@@ -39,19 +39,63 @@ try {
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([id, name]) => [id, id + " · " + name]),
   );
-  const requested = new URLSearchParams(location.search).get("route");
+  const query = new URLSearchParams(location.search);
+  const requested = query.get("route");
   if (routes.has(requested)) byId("route").value = requested;
   else if (routes.has("08")) byId("route").value = "08";
-  let rows = [],
-    csv = [];
+  let rows = [], csv = [];
+  function reportLinks(record) {
+    const links = element("span");
+    links.append(
+      sourceLink("Trips", record.url + "#page=" + record.tripPage),
+      " · ",
+      sourceLink("Passengers", record.url + "#page=" + record.paxPage),
+    );
+    return links;
+  }
+  function drawBars() {
+    const scale = Math.max(1, ...rows.map(r => r.passengers ?? 0));
+    const bars = [...rows].reverse().map(r => {
+      const button = element("button");
+      button.type = "button";
+      button.value = r.end;
+      const track = element("span");
+      track.className = "track";
+      track.setAttribute("aria-hidden", "true");
+      if (r.passengers != null) {
+        const fill = element("span");
+        fill.style.width = (100 * r.passengers / scale) + "%";
+        track.append(fill);
+      }
+      button.append(element("span", r.end), track, element("strong", number(r.passengers)));
+      button.setAttribute("aria-label", "Quarter ending " + r.end + ", passengers " + number(r.passengers));
+      button.onclick = () => {
+        byId("quarter").value = r.end;
+        render();
+      };
+      return button;
+    });
+    byId("bars").replaceChildren(...bars);
+  }
   function render() {
     const selected = rows.find((r) => r.end === byId("quarter").value),
       past = yearEarlier(rows, selected.end);
+    const code = byId("route").value;
+    byId("route-number").replaceChildren("Route " + code + " / Quarter ending ", element("time", selected.end));
+    byId("route-name").textContent = selected.name.replaceAll(" - ", " ↔ ");
+    const link = new URL(location.href);
+    link.search = new URLSearchParams({route: code, quarter: selected.end});
+    link.hash = "";
+    byId("share").href = link.href;
+    for (const button of byId("bars").children) {
+      button.setAttribute("aria-pressed", String(button.value === selected.end));
+      button.classList.toggle("previous", button.value === past?.end);
+    }
     facts("facts", [
-      ["Actual round trips", number(selected.trips)],
       ["Passengers", number(selected.passengers)],
+      ["Round trips", number(selected.trips)],
       [
-        "Vehicle deck utilization",
+        "Deck use",
         selected.utilization == null
           ? "Unreported"
           : number(selected.utilization) + "%",
@@ -63,10 +107,19 @@ try {
     if (selected.passengers == null) {
       finding = "Passenger totals were unreported for " + route + " in the quarter ending " + selected.end;
     } else if (past?.passengers != null) {
-      finding += ", compared with " + number(past.passengers) + " in the same quarter a year earlier";
+      const change = selected.passengers - past.passengers;
+      const difference = change === 0 ? "unchanged" :
+        number(Math.abs(change)) + (change > 0 ? " more" : " fewer");
+      finding = "Route " + code + " carried " + number(selected.passengers) + " passengers in the quarter ending " +
+        selected.end + ", " + difference + (change === 0 ? " from " : " than ") +
+        "the " + number(past.passengers) + " recorded one year earlier (" + past.end + ")";
+    } else {
+      finding += ". No passenger total is available for the same quarter a year earlier";
     }
     byId("finding").textContent = finding + ".";
+    byId("chart-summary").textContent = finding + ".";
     byId("original").replaceChildren(
+      "BC Ferries report for " + selected.end + " · ",
       sourceLink(
         "Round trips and vehicle equivalents, PDF p. " + selected.tripPage,
         selected.url + "#page=" + selected.tripPage,
@@ -98,9 +151,14 @@ try {
           number(r.carried),
           number(r.capacity),
           r.utilization == null ? "—" : number(r.utilization) + "%",
-          sourceLink("Tables", r.url + "#page=" + r.tripPage),
+          reportLinks(r),
         ]),
     );
+    for (const row of byId("history").tBodies[0].rows) {
+      const end = row.cells[0].textContent;
+      row.classList.toggle("chosen", end === selected.end);
+      row.classList.toggle("previous", end === past?.end);
+    }
     csv = [
       [
         "route",
@@ -126,14 +184,14 @@ try {
       ]),
     ];
   }
-  function routeChanged() {
-    const prev = byId("quarter").value;
+  function routeChanged(prev = byId("quarter").value) {
     rows = routeHistory(data.quarters, byId("route").value);
     choices(
       "quarter",
       [...rows].reverse().map((r) => [r.end, r.end]),
     );
     if (rows.some((r) => r.end === prev)) byId("quarter").value = prev;
+    drawBars();
     render();
   }
   choices(
@@ -153,12 +211,12 @@ try {
       data.bowen + "#page=17",
     ),
   );
-  byId("route").onchange = routeChanged;
+  byId("route").onchange = () => routeChanged();
   byId("quarter").onchange = render;
   byId("service").onchange = showService;
   byId("csv").onclick = () =>
     downloadCsv("bc-ferry-route-" + byId("route").value + ".csv", csv);
-  routeChanged();
+  routeChanged(query.get("quarter"));
   showService();
   byId("explore").hidden = false;
   byId("bowen").hidden = false;

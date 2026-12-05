@@ -7,7 +7,7 @@ Choose a BC Ferries route and compare its activity with the same quarter a year 
 ## Try it
 
 <!-- coolcode:guide -->
-On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857.
+Select a passenger bar to see that quarter’s figures and the difference from a year earlier. Use Link to this quarter to share the selection. On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857.
 Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading.
 Search the ferry guide by port, province or highway. Try Highway 42 for the Riverhurst ferry or Caribou for the crossing to Prince Edward Island.
 <!-- /coolcode:guide -->
@@ -34,6 +34,8 @@ python3 -m unittest discover -s tests -v
 python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
 ```
+
+The terminal mark and tab icon share `web/ferry.svg`. The build tests verify its relative path on the explorer, quarterly records and regional guides. Keep the route and quarter query parameters stable when updating the chart.
 
 The Pages workflow also exercises the tool in Chromium at its project subpath and checks the mobile layout. Update the source sentence in `tool.json` and the marked guide above when changing coverage or interpretation.
 

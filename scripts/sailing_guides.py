@@ -53,9 +53,9 @@ def publish_guides(stage, tool):
         body = f"""<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Ferry Record</title><meta name="description" content="{intro}">
-<link rel="canonical" href="{url}"><link rel="stylesheet" href="../../../style.css"></head>
+<link rel="canonical" href="{url}"><link rel="icon" type="image/svg+xml" href="../../../ferry.svg"><link rel="stylesheet" href="../../../style.css"></head>
 <body><header><div class="wrap"><nav aria-label="Site"><a href="https://coolcode.ca/">CoolCode.ca</a>
-<a href="../">All ferry crossings</a></nav><div class="mast"><h1>{title}</h1><p>{intro}</p></div></div></header>
+<a href="../../../">Ferry Record</a><a href="../">All ferry crossings</a></nav><div class="mast"><h1>{title}</h1><p>{intro}</p></div></div></header>
 <main class="wrap"><p>{description}</p><p>{navigation}</p>
 {"".join(sections)}</main><footer class="wrap"><p class="hint">Crossing references reviewed December 1, 2026. Check the operator for today’s service.</p><a href="../">Find another ferry crossing</a></footer></body></html>"""
         (folder / "index.html").write_text(body, encoding="utf-8")
