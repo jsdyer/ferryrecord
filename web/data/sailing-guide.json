@@ -106,10 +106,14 @@
     "code": "PE",
     "name": "Prince Edward Island",
     "slug": "prince-edward-island",
-    "title": "Wood Islands and Caribou ferry schedule and sailing status",
-    "intro": "Find Northumberland Ferries departures between Wood Islands, Prince Edward Island, and Caribou near Pictou, Nova Scotia. The operator gives about 75 minutes for the crossing.",
-    "note": "Match the date to the published sailing season before planning a connection. The status board labels departures by terminal and identifies revised or cancelled crossings.",
+    "title": "PEI ferry schedule, sailing status and check-in times",
+    "intro": "Check Northumberland Ferries departures from Wood Islands, PEI or Caribou, Nova Scotia. Enter a sailing time to plan check-in and the 75-minute crossing.",
+    "note": "Choose your travel date on the seasonal timetable. Check the operator’s status board for changes and cancellations before leaving.",
     "links": [
+      [
+        "Seasonal timetable",
+        "https://www.ferries.ca/ns-pei-ferry/schedule"
+      ],
       [
         "Northumberland Ferries sailing status",
         "https://www.ferries.ca/ns-pei-ferry"
@@ -124,19 +128,25 @@
         "id": "wood-islands-caribou",
         "name": "Wood Islands and Caribou",
         "area": "Prince Edward Island and Nova Scotia",
-        "detail": "For a trip to PEI, use the Caribou departures. For a trip to Nova Scotia, use the Wood Islands departures. The timetable lists separate check-in instructions for vehicles and foot passengers.",
+        "detail": "Heading to PEI? Depart Caribou, near Pictou, Nova Scotia. Heading to Nova Scotia? Depart Wood Islands on Prince Edward Island. Both terminals use Atlantic time.",
         "links": [
           [
-            "Wood Islands and Caribou timetable and check-in",
-            "https://www.ferries.ca/ns-pei-ferry/schedule"
+            "Northumberland Ferries check-in rules",
+            "https://www.ferries.ca/ns-pei-ferry/check-in"
           ]
         ],
         "regions": [
           "PE",
           "NS"
-        ]
+        ],
+        "clock": {
+          "vehicle": 40,
+          "foot": 30,
+          "crossing": 75
+        }
       }
-    ]
+    ],
+    "reviewed": "December 5, 2026"
   },
   {
     "code": "SK",

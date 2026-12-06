@@ -119,3 +119,9 @@ caption { text-align:left; font-weight:700; margin:.7rem }
   #bars { max-height:none }
   .scroll,.record table { overflow:visible }
 }
+
+.crossing-clock { background:white; border:1px solid var(--line); border-left:5px solid var(--sea); border-radius:.6rem; padding:1.2rem; max-width:48rem }
+.crossing-clock input { max-width:14rem }
+.crossing-clock dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:.8rem; margin-bottom:0 }
+.crossing-clock dl div { background:#e7f6f3; padding:.75rem; border-radius:.4rem }
+.crossing-clock dd { font-size:1.4rem; font-weight:750; color:var(--navy); margin:0 }

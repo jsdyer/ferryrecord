@@ -10,10 +10,28 @@ def links(items):
     return " · ".join(link(url, label) for label, url in items)
 
 
+def crossing_clock(rules):
+    vehicle, foot, crossing = (rules[k] for k in ("vehicle", "foot", "crossing"))
+    if not all(type(x) is int and 0 < x < 1440 for x in (vehicle, foot, crossing)):
+        raise ValueError("Check crossing minutes")
+    return f"""<h3>When should I check in?</h3>
+<p>With a vehicle, complete check-in and be ready to board at least {vehicle} minutes before departure.
+On foot, get your boarding card at the toll booth {foot} minutes beforehand. Allow extra time to reach the booth.</p>
+<div class="crossing-clock" data-crossing-clock hidden>
+<label>Scheduled departure in Atlantic time<input type="time" value="15:00"></label>
+<p>Replace the example time with your departure. This calculator cannot confirm a sailing or a reservation.</p>
+<dl aria-live="polite" aria-atomic="true">
+<div><dt>Vehicle ready by</dt><dd data-offset="-{vehicle}"></dd></div>
+<div><dt>Foot check-in</dt><dd data-offset="-{foot}"></dd></div>
+<div><dt>Arrival if on time (approx.)</dt><dd data-offset="{crossing}"></dd></div>
+</dl></div><script type="module" src="../../../check-in.mjs"></script>"""
+
+
 def crossing_section(record):
+    clock = crossing_clock(record["clock"]) if "clock" in record else ""
     return (f'<section id="{record["id"]}"><h2>{escape(record["name"])}</h2>'
             f'<p><strong>{escape(record["area"])}</strong></p><p>{escape(record["detail"])}</p>'
-            f'<p>{links(record["links"])}</p></section>')
+            f'<p>{links(record["links"])}</p>{clock}</section>')
 
 
 def publish_guides(stage, tool):
@@ -57,7 +75,7 @@ def publish_guides(stage, tool):
 <body><header><div class="wrap"><nav aria-label="Site"><a href="https://coolcode.ca/">CoolCode.ca</a>
 <a href="../../../">Ferry Record</a><a href="../">All ferry crossings</a></nav><div class="mast"><h1>{title}</h1><p>{intro}</p></div></div></header>
 <main class="wrap"><p>{description}</p><p>{navigation}</p>
-{"".join(sections)}</main><footer class="wrap"><p class="hint">Crossing references reviewed December 1, 2026. Check the operator for today’s service.</p><a href="../">Find another ferry crossing</a></footer></body></html>"""
+{"".join(sections)}</main><footer class="wrap"><p class="hint">Crossing references reviewed {escape(province.get("reviewed", "December 1, 2026"))}. Check the operator for today’s service.</p><a href="../">Find another ferry crossing</a></footer></body></html>"""
         (folder / "index.html").write_text(body, encoding="utf-8")
     replacements = {"<!-- province-links -->": " · ".join(province_navigation),
                     "<!-- crossing-links -->": "\n".join(directory_items)}

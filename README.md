@@ -53,6 +53,8 @@ This is an interim mitigation, not a scheduling guarantee: GitHub does not docum
 
 [Marine Atlantic travel advisories](https://www.marineatlantic.ca/travel-advisory) · [Bay Ferries sailing status](https://www.ferries.ca/nb-ns-ferry) · [BC Ferries current conditions](https://www.bcferries.com/current-conditions)
 
+The PEI guide calculates check-in and approximate arrival from a visitor-entered Atlantic departure time entirely in the browser. It never treats the example as a live sailing. When Northumberland Ferries revises its [schedule](https://www.ferries.ca/ns-pei-ferry/schedule) or [check-in rules](https://www.ferries.ca/ns-pei-ferry/check-in), review the PE entry in `web/data/sailing-guide.json`, update its minute offsets, wording and review date, and rerun the build and browser checks.
+
 ## Today’s sailings
 
 The live panel sends a GET request to the [unofficial BC Ferries API](https://github.com/samuel-pratt/bc-ferries-api) only when the visitor clicks the lookup button. It reads one public capacity feed and selects the direction locally. Stale readings, missing capacity and past sailings show as unavailable. The panel links directly to the operator’s current conditions for safety notices, availability and planning.

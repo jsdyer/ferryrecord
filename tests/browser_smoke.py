@@ -91,6 +91,13 @@ def main():
                 assert guide.locator("#riverhurst-ferry").is_visible()
                 assert guide.get_by_role("link", name="Highway Hotline crossing status").count() == 1
                 assert guide.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                pei = root + "routes/sailing-status/prince-edward-island/"
+                guide.goto(pei)
+                assert "40 minutes" in guide.locator("main").inner_text()
+                page.goto(pei)
+                page.get_by_label("Scheduled departure in Atlantic time").fill("11:45")
+                assert page.locator(".crossing-clock dd").all_inner_texts() == ["11:05", "11:15", "13:00"]
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.goto(root + "routes/sailing-status/")
                 page.get_by_label("Province", exact=True).select_option("NS")
                 assert page.locator("#crossing-count").inner_text() == "3 crossings"
