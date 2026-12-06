@@ -56,6 +56,8 @@ def publish(stage, tool, folder, directory_title, directory_intro, records, *, g
     if not entries:
         raise ValueError(f"No publishable results for {tool['id']}")
     body = '<ul>' + '\n'.join(entries) + '</ul>'
+    if (stage / "route-finances/index.html").is_file():
+        body = '<p>' + link("../route-finances/", "Which BC Ferries routes make money? Explore fees, funding and earnings") + '</p>' + body
     if guide:
         key, label = guide
         if not (directory / key / "index.html").is_file():

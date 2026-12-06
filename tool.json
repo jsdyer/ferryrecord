@@ -1,7 +1,7 @@
 {
   "id": "ferryrecord",
   "title": "Ferry Record",
-  "description": "Compare quarterly service on BC Ferries routes and find operator schedules and service updates for selected crossings in eight Canadian provinces.",
+  "description": "Compare BC Ferries traffic, route earnings, public funding and cancellation fees. Find sailing schedules and operator updates in eight Canadian provinces.",
   "category": "places",
   "tags": [
     "BC Ferries",
@@ -16,7 +16,11 @@
     "Québec",
     "Saskatchewan",
     "Prince Edward Island",
-    "Marine Atlantic"
+    "Marine Atlantic",
+    "route earnings",
+    "ferry subsidies",
+    "cancellation penalties",
+    "operating expenses"
   ],
   "icon": "route",
   "url": "/ferryrecord/",
@@ -25,7 +29,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "BC Ferries reports supply quarterly route history. The optional BC sailing lookup uses an unofficial feed. The crossing finder links to official ferry schedules and service updates in eight provinces.",
+    "detail": "BC Ferries reports supply quarterly traffic, annual route statements and the contract fee reduction schedule. The optional sailing lookup uses an unofficial feed. Crossing guides link to operators.",
     "cadence": "Weekly",
     "probes": [
       {

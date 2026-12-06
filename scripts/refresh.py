@@ -1,6 +1,7 @@
 """Read route-level quarterly operating tables and retain dated source pages."""
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timezone
+import annual
 from html.parser import HTMLParser
 import json
 import re
@@ -67,7 +68,8 @@ def extract(pdf,day,url):
 def refresh():
     archive=archives()[0]
     archived(archive)
-    index=ReportIndex();index.feed(fetch(INDEX).decode())
+    markup=fetch(INDEX).decode()
+    index=ReportIndex();index.feed(markup)
     if len(index.reports)<1: raise ValueError("No published quarterly reports")
     previous=ROOT/"web/data/edition.json"
     history={q["end"]:q["url"] for q in json.loads(previous.read_text())["quarters"]} if previous.exists() else {}
@@ -78,6 +80,7 @@ def refresh():
     with ThreadPoolExecutor(max_workers=3) as pool:
         quarters=list(pool.map(one,sorted(history.items())))
     if len(quarters)<9: raise ValueError("Expected at least nine report quarters")
+    annual.update(markup,fetch,quarters[-1]["routes"],datetime.now(timezone.utc).date().isoformat())
     return make_edition(quarters,archive["url"])
 
 def make_edition(quarters,url):

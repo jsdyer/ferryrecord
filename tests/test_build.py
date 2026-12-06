@@ -82,6 +82,17 @@ class BuildTests(unittest.TestCase):
             Icons().feed(page.read_text())
             self.assertEqual(icons, [(dist / "ferry.svg").resolve()], str(page))
 
+    def test_finance_page_index_and_route_links(self):
+        build(self.root)
+        dist=self.root/'dist'
+        url='https://coolcode.ca/ferryrecord/route-finances/'
+        urls=[n.text for n in ElementTree.parse(dist/'sitemap.xml').findall('.//{*}loc')]
+        self.assertEqual(urls.count(url),1)
+        page=(dist/'route-finances/index.html').read_text()
+        self.assertIn('rel="canonical" href="'+url+'"',page)
+        self.assertIn('../routes/08/',page)
+        self.assertIn('route-finances/?route=08#compare',(dist/'routes/08/index.html').read_text())
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

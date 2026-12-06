@@ -4,6 +4,7 @@ import json
 from urllib.parse import urlencode
 from result_pages import link, publish, table
 from sailing_guides import publish_guides
+from finance_pages import publish_finances
 
 
 def number(value):
@@ -38,6 +39,7 @@ def publish_profiles(stage, tool):
                  'Open the round-trip and passenger tables for the latest reporting quarter.</p><p>'
                  + link(q["url"] + "#page=" + str(q["tripPage"]), "BC Ferries round trips and vehicle equivalents")
                  + ' · ' + link(q["url"] + "#page=" + str(q["paxPage"]), "BC Ferries passenger counts") + '</p>')
+        body += '<p>' + link('../../route-finances/?route='+code+'#compare', 'See annual revenue, funding and earnings on Route '+code) + ' · ' + link('../../route-finances/?route='+code+'#penalty','Cancellation fee schedule') + '</p>'
         if code == '08':
             body += '<p>' + link(tool["url"] + "#bowen", "Read the historical Bowen Island passenger-only service records") + '</p>'
         if code == "01":
@@ -46,7 +48,8 @@ def publish_profiles(stage, tool):
             body += '<p>' + link(tool["url"] + "#sailings", "Check today’s sailings in supported directions") + '</p>'
         body += '<p>' + link('/ferrycountss/', 'Explore Halifax harbour ferry and Vancouver SeaBus boarding counts') + '</p>'
         records.append((code, f"Route {code} · {name}", title, intro, body))
+    finance_url = publish_finances(stage,tool,{code:history[0][1]["name"] for code,history in histories.items()})
     publish(stage, tool, "routes", "BC Ferries passenger counts and round trips by route",
             "Choose a route for the operator’s quarterly passenger counts, round trips and vehicle capacity figures.", records,
             guide=("sailing-status", "Find ferry schedules and operator updates by crossing"),
-            extra_urls=publish_guides(stage, tool) + ["https://coolcode.ca" + tool["url"]])
+            extra_urls=publish_guides(stage, tool) + [finance_url,"https://coolcode.ca" + tool["url"]])

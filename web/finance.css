@@ -1,0 +1,25 @@
+#account,#bill{padding:clamp(.75rem,3vw,1.6rem);background:#092e46;color:white;border-radius:.8rem;font-variant-numeric:tabular-nums}
+#account h3{margin:0;font-size:1.35rem}
+#account a{color:#88e9dc}
+#bill strong{font-size:1.65rem;color:#88e9dc}
+#calculator{max-width:52rem}
+#penalty-link{display:inline-block;margin-top:1rem}
+#compare button[aria-pressed=true]{background:#d8f6ed;color:#092e46;border:2px solid #00736e}
+#compare button[aria-pressed=true]::before{content:'✓ '}
+#compare .rank[aria-pressed=true]::before{content:none}
+#compare .rank[aria-pressed=true]>span:first-child::before{content:'✓ '}
+#metric{max-width:28rem}
+.step,.rank{width:100%;display:grid;grid-template-columns:minmax(11rem,1fr) 1.5fr 8rem;align-items:center;gap:.75rem;text-align:left;padding:.55rem .45rem;font-variant-numeric:tabular-nums}
+.step>:last-child,.rank>:last-child{text-align:right}
+.step.checkpoint{font-weight:750;border-top:1px solid #91a8b6;background:#143e56}
+.rank{color:#092e46;background:white;border:1px solid #b2cbd0;margin:.2rem 0}
+.rank:hover{background:#e5f3fa}
+.axis{position:relative;height:1rem;background:linear-gradient(90deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+.axis i{position:absolute;left:50%;top:.1rem;height:.8rem;background:#00887b}
+.axis .loss{left:auto;right:50%;background:#b45124}
+.step .axis i{background:#6ae4d2}
+.step .axis .loss{background:#ff9663}
+#statements table{max-width:100%}
+#statements td{white-space:nowrap;text-align:right}
+#statements th[scope=row]{min-width:12rem}
+@media(max-width:660px){.step,.rank{grid-template-columns:minmax(0,1fr) auto;gap:.2rem .4rem;font-size:.92rem}.axis{grid-column:1/-1;grid-row:2}.step>:last-child,.rank>:last-child{grid-row:1;grid-column:2}#account,#bill{padding:.6rem}}

@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+import json
 import os
 import shutil
 import tempfile
@@ -67,7 +68,7 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 page.goto(root + "routes/13/")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                href = page.locator('a[href*="?route="]').get_attribute("href")
+                href = page.get_by_role('link', name='Compare quarters for this route').get_attribute('href')
                 page.goto(root + "?" + urlsplit(href).query)
                 page.locator("#explore").wait_for()
                 assert page.locator("#route").input_value() == "13"
@@ -106,6 +107,37 @@ def main():
                 page.get_by_role("link", name="Québec City and Lévis").click()
                 assert page.url.endswith("/quebec/#quebec-levis")
                 assert page.get_by_role("link", name="Québec City–Lévis schedule").is_visible()
+                page.goto(root+"route-finances/?route=30&year=2026#compare")
+                page.wait_for_selector("#account h3")
+                assert "gain under one" in page.inner_text("#account")
+                assert "$1.363M" in page.inner_text("#account") and "−$1.252M" in page.inner_text("#account")
+                assert page.locator("#ranking button").count()==25
+                page.select_option("#metric","ifrs")
+                page.select_option("#fy","2025")
+                assert "−$14.812M" in page.inner_text("#account")
+                with page.expect_download() as download:
+                    page.click("#csv")
+                assert "regulatory_CAD" in download.value.path().read_text()
+                page.select_option("#penalty-route","10")
+                page.fill("#trips","2")
+                years=json.loads((ROOT/"dist/data/annual.json").read_text())["years"]
+                rate=years[max(years)]["penalties"]["rows"]["10"]["rate"]
+                assert f"${2*rate:,}" in page.inner_text("#bill")
+                page.goto(page.locator("#penalty-link").get_attribute("href"))
+                page.reload()
+                page.wait_for_selector("#bill strong")
+                assert f"${2*rate:,}" in page.inner_text("#bill")
+                page.fill("#trips","-1")
+                assert "Enter 0" in page.inner_text("#bill")
+                page.set_viewport_size({"width":320,"height":800})
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.click("#history")
+                assert page.url.endswith("/routes/10/")
+                page.get_by_role("link",name="Cancellation fee schedule").click()
+                page.wait_for_selector("#bill strong")
+                assert page.input_value("#penalty-route")=="10"
+                guide.goto(root+"route-finances/")
+                assert guide.locator("#statements tbody tr").count()>=50
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source records, filters, CSV download and mobile layout")

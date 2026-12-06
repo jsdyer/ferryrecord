@@ -86,6 +86,7 @@ try {
     const link = new URL(location.href);
     link.search = new URLSearchParams({route: code, quarter: selected.end});
     link.hash = "";
+    byId("route-finance").href = "./route-finances/?route=" + code + "#compare";
     byId("share").href = link.href;
     for (const button of byId("bars").children) {
       button.setAttribute("aria-pressed", String(button.value === selected.end));
