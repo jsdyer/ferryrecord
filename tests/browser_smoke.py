@@ -34,6 +34,10 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/ferryrecord/")
                 page.wait_for_function("document.querySelector('#edition').textContent.includes('UTC')")
                 page.locator("#quarter").select_option("2026-06-30")
+                assert "280.2" in page.inner_text("#trip-change")
+                page.locator("#trip-years button",has_text="2025").click()
+                assert page.input_value("#quarter")=="2025-06-30"
+                page.locator("#quarter").select_option("2026-06-30")
                 assert "387,857" in page.locator("#facts").inner_text()
                 assert "374,200" in page.locator("#finding").inner_text()
                 assert "13,657 more" in page.locator("#finding").inner_text()

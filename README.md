@@ -10,7 +10,7 @@ Choose a BC Ferries route and compare its activity with the same quarter a year 
 Select a passenger bar to see that quarter’s figures and the difference from a year earlier. Use Link to this quarter to share the selection. On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857.
 Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading.
 Search the ferry guide by port, province or highway. Try Highway 42 for the Riverhurst ferry or Caribou for the crossing to Prince Edward Island.
-Open Which routes make money? and select Route 30 in fiscal 2026. Its regulatory earnings were positive while its IFRS result was negative. Compare the funding lines or try one qualifying cancelled round trip on two routes to see how much the contract rates differ.
+Open Which routes make money? and select Route 30 in fiscal 2026. Its regulatory earnings were positive while its IFRS result was negative. Compare the funding lines or try one qualifying cancelled round trip on two routes to see how much the contract rates differ. Compare passengers per reported round trip for the same quarter across years. Each point combines both directions.
 <!-- /coolcode:guide -->
 
 [Browse quarterly service figures by ferry route](https://coolcode.ca/ferryrecord/routes/). Each data build publishes the observation history, original source links and a project sitemap from the checked-in edition.

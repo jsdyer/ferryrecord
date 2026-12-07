@@ -10,7 +10,7 @@ import {
   loadEdition,
   failed,
 } from "./ui.mjs";
-import { routeHistory, yearEarlier } from "./model.mjs";
+import { perRoundTrip, routeHistory, yearEarlier } from "./model.mjs";
 const services = [
   [
     "English Bay Launch · Granville Island",
@@ -91,6 +91,26 @@ try {
     for (const button of byId("bars").children) {
       button.setAttribute("aria-pressed", String(button.value === selected.end));
       button.classList.toggle("previous", button.value === past?.end);
+    }
+    const currentRate = perRoundTrip(selected), priorRate = perRoundTrip(past);
+    const decimal = n => n.toLocaleString("en-CA",{maximumFractionDigits:1});
+    byId("trip-change").textContent = currentRate === null ? "No usable passenger and trip totals for this quarter."
+      : decimal(currentRate)+" per round trip"+(priorRate === null ? ". No comparable quarter a year earlier." :
+        ", compared with "+decimal(priorRate)+" a year earlier ("+(currentRate>priorRate?"+":"")+decimal(currentRate-priorRate)+").");
+    const years=rows.filter(r=>r.end.slice(5)===selected.end.slice(5)).sort((a,b)=>a.end.localeCompare(b.end));
+    const max=Math.max(1,...years.map(perRoundTrip));
+    const plot=byId("trip-years");
+    plot.replaceChildren();
+    for(const r of years){
+      const value=perRoundTrip(r), pick=element("button");
+      pick.type="button";
+      pick.setAttribute("aria-pressed",String(r.end===selected.end));
+      pick.append(element("span",r.end.slice(0,4)));
+      const track=element("span"), dot=element("i");
+      if(value!==null){dot.style.left=100*value/max+"%";track.append(dot);}
+      pick.append(track,element("strong",value===null?"No pair":decimal(value)));
+      pick.onclick=()=>{byId("quarter").value=r.end;render();plot.querySelector('[aria-pressed=true]').focus({preventScroll:true});};
+      plot.append(pick);
     }
     facts("facts", [
       ["Passengers", number(selected.passengers)],

@@ -23,3 +23,11 @@ test("passenger-only zero capacity and unpublished vehicle measures stay distinc
   assert.equal(row.utilization, null);
   assert.deepEqual(routeHistory(edition.quarters, "unknown"), []);
 });
+
+import {perRoundTrip} from "../web/model.mjs";
+test("a missing total or zero trips cannot yield an average",()=>{
+  assert.equal(perRoundTrip({passengers:null,trips:2}),null);
+  assert.equal(perRoundTrip({passengers:3,trips:0}),null);
+  assert.equal(perRoundTrip({passengers:0,trips:1}),0);
+  assert.equal(perRoundTrip({passengers:3,trips:2}),1.5);
+});
