@@ -60,7 +60,12 @@ class NovaScotiaTests(unittest.TestCase):
         self.assertEqual(len(rows), 290)
         totals = {r['fiscal_year']:r for r in rows if r['service'].startswith('All services')}
         self.assertEqual(sum(r['actual_CAD'] is not None for r in totals.values()),12)
-        self.assertEqual(sum(r['forecast_CAD'] is not None for r in totals.values()),15)
+        self.assertEqual(sum(r['forecast_CAD'] is not None for r in totals.values()),23)
+        self.assertEqual(sum(bool(r['actual_CAD'] and r['forecast_CAD']) for r in totals.values()),8)
+        self.assertIsNone(totals['2006-07']['forecast_CAD'])
+        self.assertEqual(totals['2007-08']['forecast_CAD'],7527000)
+        self.assertEqual(totals['2007-08']['actual_CAD'],8086000)
+        self.assertEqual(totals['2007-08']['forecast_source'],totals['2006-07']['actual_source'])
         self.assertEqual(totals['1998-99']['actual_CAD'],4792000)
         self.assertEqual(totals['2016-17']['actual_CAD'],9264000)
         self.assertIsNone(totals['2014-15']['forecast_CAD'])

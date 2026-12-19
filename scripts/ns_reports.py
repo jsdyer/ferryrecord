@@ -162,8 +162,12 @@ def budget_rows(stage):
         year = int(item['fiscalYear'][:4])
         estimate, actual, forecast = item['estimate'], item.get('actual'), item.get('forecast')
         if (bool(actual) != (year <= 2008 or year == 2016) or
-                bool(forecast) != (year > 2008 and year not in (2014, 2016, 2026))):
+                bool(forecast) != (year not in (1998, 2006, 2008, 2014, 2016, 2026))):
             raise ValueError('Check forecast and actual coverage')
+        if forecast and actual:
+            prior = years[i-1]
+            if prior['basis'] != item['basis'] or item['forecastUrl'] != prior['url']:
+                raise ValueError('Forecast uses another expense basis or edition')
         for entry in filter(None, (estimate, actual, forecast)):
             if len(entry['values']) != 9 or sum(entry['values']) != entry['total']:
                 raise ValueError('Budget lines do not reconcile')
@@ -179,7 +183,7 @@ def budget_rows(stage):
                              basis=item.get('basis', 'Programs and Services'),
                              estimate_CAD=dollars(estimate, j), forecast_CAD=dollars(forecast, j),
                              actual_CAD=dollars(actual, j), estimate_source=item['url'],
-                             forecast_source=(years[i+1]['url'] if year >= 2018 else item['url']) if forecast else '',
+                             forecast_source=(years[i+1]['url'] if year >= 2018 else item.get('forecastUrl', item['url'])) if forecast else '',
                              actual_source=item['url'] if actual else '', credit=recent['copyright']))
     return rows
 

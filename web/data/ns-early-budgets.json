@@ -9,7 +9,7 @@
     "Historical comparisons are from the budget edition linked for each row. Figures are nominal values, not adjusted for inflation.",
     "Older tables label the basis as net program expenses. The label and reported basis change in the 2008 budget. Do not compare across this boundary without qualification.",
     "Ferry Enterprises includes the Provincial Relief Ferry. No customer or cost-per-vehicle measures can be calculated from these reports alone.",
-    "Each year includes only the comparison printed in the linked budget. The linked 2015 budget was unavailable, so the 2014–15 estimate stands alone."
+    "Earlier forecasts are included alongside actual figures only when both editions use the same heading and repeat every estimate. The 2006–07 net forecast is excluded. The 2015 archive link was unavailable, leaving the 2014–15 estimate alone."
   ],
   "lines": [
     "Country Harbour Ferry",
@@ -95,7 +95,22 @@
           197600
         ],
         "total": 4860000
-      }
+      },
+      "forecast": {
+        "values": [
+          473300,
+          478900,
+          1242400,
+          425600,
+          390700,
+          999600,
+          79600,
+          419100,
+          169800
+        ],
+        "total": 4679000
+      },
+      "forecastUrl": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2000-Estimates-And-Supplementary-Detail.pdf#page=153"
     },
     {
       "fiscalYear": "2000-01",
@@ -132,7 +147,22 @@
           318700
         ],
         "total": 4892000
-      }
+      },
+      "forecast": {
+        "values": [
+          507400,
+          580000,
+          1093600,
+          443100,
+          347800,
+          906400,
+          119700,
+          490600,
+          295400
+        ],
+        "total": 4784000
+      },
+      "forecastUrl": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2001-Estimates-And-Supplementary-Detail.pdf#page=175"
     },
     {
       "fiscalYear": "2001-02",
@@ -169,7 +199,22 @@
           168900
         ],
         "total": 4466000
-      }
+      },
+      "forecast": {
+        "values": [
+          588800,
+          478300,
+          911900,
+          401300,
+          444700,
+          827100,
+          122600,
+          472700,
+          122600
+        ],
+        "total": 4370000
+      },
+      "forecastUrl": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2002-Estimates-And-Supplementary-Detail.pdf#page=195"
     },
     {
       "fiscalYear": "2002-03",
@@ -206,7 +251,22 @@
           242600
         ],
         "total": 4804000
-      }
+      },
+      "forecast": {
+        "values": [
+          521900,
+          317500,
+          1048200,
+          425100,
+          472000,
+          1001500,
+          120000,
+          538400,
+          255400
+        ],
+        "total": 4700000
+      },
+      "forecastUrl": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2003-Estimates-And-Supplementary-Detail.pdf#page=149"
     },
     {
       "fiscalYear": "2003-04",
@@ -243,7 +303,22 @@
           203100
         ],
         "total": 4870000
-      }
+      },
+      "forecast": {
+        "values": [
+          552300,
+          373900,
+          1119400,
+          456300,
+          444600,
+          1002000,
+          120000,
+          617100,
+          221400
+        ],
+        "total": 4907000
+      },
+      "forecastUrl": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2004-Estimates-And-Supplementary-Detail.pdf#page=154"
     },
     {
       "fiscalYear": "2004-05",
@@ -280,7 +355,22 @@
           175700
         ],
         "total": 5135000
-      }
+      },
+      "forecast": {
+        "values": [
+          539800,
+          402900,
+          1150800,
+          496000,
+          545700,
+          1121200,
+          126500,
+          666600,
+          234500
+        ],
+        "total": 5284000
+      },
+      "forecastUrl": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2005-Estimates-And-Supplementary-Detail.pdf#page=138"
     },
     {
       "fiscalYear": "2005-06",
@@ -317,7 +407,22 @@
           190000
         ],
         "total": 5973000
-      }
+      },
+      "forecast": {
+        "values": [
+          579500,
+          656400,
+          1120000,
+          516900,
+          502500,
+          1221900,
+          185300,
+          689600,
+          190900
+        ],
+        "total": 5663000
+      },
+      "forecastUrl": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2006-Estimates-And-Supplementary-Detail.pdf#page=143"
     },
     {
       "fiscalYear": "2006-07",
@@ -391,7 +496,22 @@
           335000
         ],
         "total": 8086000
-      }
+      },
+      "forecast": {
+        "values": [
+          708400,
+          1186500,
+          1160700,
+          626000,
+          842700,
+          1665900,
+          190000,
+          790800,
+          356000
+        ],
+        "total": 7527000
+      },
+      "forecastUrl": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2008-Estimates-And-Supplementary-Detail.pdf#page=160"
     },
     {
       "fiscalYear": "2008-09",
