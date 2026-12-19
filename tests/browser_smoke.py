@@ -142,6 +142,34 @@ def main():
                 assert page.input_value("#penalty-route")=="10"
                 guide.goto(root+"route-finances/")
                 assert guide.locator("#statements tbody tr").count()>=50
+                page.goto(root + "nova-scotia/?route=petit-passage&year=2019")
+                page.wait_for_selector("#compare")
+                assert "$29.48 per vehicle (inferred)" in page.inner_text("#basis")
+                page.locator("#history button", has_text="2018–19").click()
+                assert "$15.86 per passenger (inferred)" in page.inner_text("#basis")
+                page.select_option("#period","2021")
+                page.locator('#ranking [value="englishtown"]').click()
+                assert "365,962" in page.inner_text("#traffic")
+                assert "328,983" in page.inner_text("#checks")
+                page.select_option("#metric","vehicles")
+                page.goto(page.locator("#share").get_attribute("href"))
+                page.wait_for_selector("#compare")
+                assert page.input_value("#crossing")=="englishtown" and page.input_value("#period")=="2021"
+                assert page.input_value("#metric")=="vehicles"
+                page.select_option("#crossing","tancook-island")
+                page.locator("#budget-link").click()
+                assert page.locator('[data-line="tancook-ferry"][open] tbody tr').count()==29
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.goto(root + "nova-scotia/?route=unknown&year=bad&metric=bad")
+                page.wait_for_selector("#compare")
+                assert page.input_value("#crossing")=="petit-passage" and page.input_value("#period")=="2019"
+                page.set_viewport_size({"width":1280,"height":890})
+                page.screenshot(path=str(screenshots / "nova-scotia.png"))
+                guide.goto(root+"nova-scotia/")
+                guide.click("#figures-2022 summary")
+                assert guide.locator("#figures-2022 tbody tr").count()==8
+                assert guide.locator("#maintenance summary").count()>=8
+                assert guide.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source records, filters, CSV download and mobile layout")

@@ -1,0 +1,753 @@
+{
+  "title": "Nova Scotia supplementary tables · historical budgets and reported expenses",
+  "unit": "CAD (source tables in $ thousands)",
+  "source": "Government of Nova Scotia, Estimates and Supplementary Detail, Ferry Enterprises",
+  "copyright": "Crown copyright © Government of Nova Scotia",
+  "terms": "https://www.novascotia.ca/copyright",
+  "retrieved": "2026-12-18",
+  "notes": [
+    "Historical comparisons are from the budget edition linked for each row. Figures are nominal values, not adjusted for inflation.",
+    "Older tables label the basis as net program expenses. The label and reported basis change in the 2008 budget. Do not compare across this boundary without qualification.",
+    "Ferry Enterprises includes the Provincial Relief Ferry. No customer or cost-per-vehicle measures can be calculated from these reports alone.",
+    "Each year includes only the comparison printed in the linked budget. The linked 2015 budget was unavailable, so the 2014–15 estimate stands alone."
+  ],
+  "lines": [
+    "Country Harbour Ferry",
+    "Englishtown Ferry",
+    "Grand Passage Ferry",
+    "LaHave Ferry",
+    "Little Narrows Ferry",
+    "Petite Passage Ferry",
+    "Pictou Island Ferry",
+    "Tancook Ferry",
+    "Provincial Relief Ferry"
+  ],
+  "years": [
+    {
+      "fiscalYear": "1998-99",
+      "fromBudget": "2000-01",
+      "department": "Transportation and Public Works",
+      "basis": "Net Program Expenses",
+      "pdfPage": 153,
+      "printedPage": "21.6",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2000-Estimates-And-Supplementary-Detail.pdf#page=153",
+      "estimate": {
+        "values": [
+          517100,
+          418800,
+          829300,
+          413900,
+          160200,
+          1079000,
+          70000,
+          412200,
+          362500
+        ],
+        "total": 4263000
+      },
+      "actual": {
+        "values": [
+          709300,
+          658000,
+          869600,
+          475300,
+          306800,
+          964100,
+          81100,
+          430800,
+          297000
+        ],
+        "total": 4792000
+      }
+    },
+    {
+      "fiscalYear": "1999-00",
+      "fromBudget": "2001-02",
+      "department": "Transportation and Public Works",
+      "basis": "Net Program Expenses",
+      "pdfPage": 175,
+      "printedPage": "24.7",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2001-Estimates-And-Supplementary-Detail.pdf#page=175",
+      "estimate": {
+        "values": [
+          538300,
+          398600,
+          908800,
+          509200,
+          358500,
+          1092700,
+          77000,
+          507300,
+          292600
+        ],
+        "total": 4683000
+      },
+      "actual": {
+        "values": [
+          479100,
+          545300,
+          1252100,
+          430100,
+          396900,
+          1046400,
+          79500,
+          433000,
+          197600
+        ],
+        "total": 4860000
+      }
+    },
+    {
+      "fiscalYear": "2000-01",
+      "fromBudget": "2002-03",
+      "department": "Transportation and Public Works",
+      "basis": "Net Program Expenses",
+      "pdfPage": 195,
+      "printedPage": "24.7",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2002-Estimates-And-Supplementary-Detail.pdf#page=195",
+      "estimate": {
+        "values": [
+          449100,
+          359900,
+          1190300,
+          383600,
+          334500,
+          957600,
+          79600,
+          458600,
+          169800
+        ],
+        "total": 4383000
+      },
+      "actual": {
+        "values": [
+          513300,
+          638300,
+          1114300,
+          450200,
+          356000,
+          890600,
+          119700,
+          490900,
+          318700
+        ],
+        "total": 4892000
+      }
+    },
+    {
+      "fiscalYear": "2001-02",
+      "fromBudget": "2003-04",
+      "department": "Transportation and Public Works",
+      "basis": "Net Program Expenses",
+      "pdfPage": 149,
+      "printedPage": "18.6",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2003-Estimates-And-Supplementary-Detail.pdf#page=149",
+      "estimate": {
+        "values": [
+          439100,
+          363900,
+          1183300,
+          388600,
+          334900,
+          962600,
+          79600,
+          458200,
+          172800
+        ],
+        "total": 4383000
+      },
+      "actual": {
+        "values": [
+          574500,
+          567000,
+          902700,
+          434400,
+          426900,
+          818000,
+          120300,
+          453300,
+          168900
+        ],
+        "total": 4466000
+      }
+    },
+    {
+      "fiscalYear": "2002-03",
+      "fromBudget": "2004-05",
+      "department": "Transportation and Public Works",
+      "basis": "Net Program Expenses",
+      "pdfPage": 154,
+      "printedPage": "18.6",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2004-Estimates-And-Supplementary-Detail.pdf#page=154",
+      "estimate": {
+        "values": [
+          522300,
+          383700,
+          1007500,
+          426600,
+          359600,
+          839200,
+          120000,
+          532700,
+          508400
+        ],
+        "total": 4700000
+      },
+      "actual": {
+        "values": [
+          521600,
+          307500,
+          1119100,
+          441700,
+          468700,
+          1022200,
+          121800,
+          558800,
+          242600
+        ],
+        "total": 4804000
+      }
+    },
+    {
+      "fiscalYear": "2003-04",
+      "fromBudget": "2005-06",
+      "department": "Transportation and Public Works",
+      "basis": "Net Program Expenses",
+      "pdfPage": 138,
+      "printedPage": "17.6",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2005-Estimates-And-Supplementary-Detail.pdf#page=138",
+      "estimate": {
+        "values": [
+          516900,
+          320800,
+          1005800,
+          449300,
+          464200,
+          1049300,
+          120000,
+          575200,
+          287500
+        ],
+        "total": 4789000
+      },
+      "actual": {
+        "values": [
+          551000,
+          333900,
+          1139100,
+          442100,
+          448200,
+          1023200,
+          121200,
+          608200,
+          203100
+        ],
+        "total": 4870000
+      }
+    },
+    {
+      "fiscalYear": "2004-05",
+      "fromBudget": "2006-07",
+      "department": "Transportation and Public Works",
+      "basis": "Net Program Expenses",
+      "pdfPage": 143,
+      "printedPage": "18.7",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2006-Estimates-And-Supplementary-Detail.pdf#page=143",
+      "estimate": {
+        "values": [
+          516900,
+          320800,
+          1005800,
+          449300,
+          464200,
+          1049300,
+          120000,
+          575200,
+          287500
+        ],
+        "total": 4789000
+      },
+      "actual": {
+        "values": [
+          542000,
+          361300,
+          1110300,
+          491600,
+          485500,
+          1182100,
+          126700,
+          659800,
+          175700
+        ],
+        "total": 5135000
+      }
+    },
+    {
+      "fiscalYear": "2005-06",
+      "fromBudget": "2007-08",
+      "department": "Transportation and Public Works",
+      "basis": "Net Program Expenses",
+      "pdfPage": 155,
+      "printedPage": "20.7",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2007-Estimates-And-Supplementary-Detail.pdf#page=155",
+      "estimate": {
+        "values": [
+          587200,
+          427000,
+          1157700,
+          531600,
+          503400,
+          1266700,
+          172000,
+          624400,
+          30000
+        ],
+        "total": 5300000
+      },
+      "actual": {
+        "values": [
+          647300,
+          603700,
+          1224700,
+          554700,
+          560400,
+          1297700,
+          185300,
+          709200,
+          190000
+        ],
+        "total": 5973000
+      }
+    },
+    {
+      "fiscalYear": "2006-07",
+      "fromBudget": "2008-09",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Program Expenses",
+      "pdfPage": 160,
+      "printedPage": "23.6",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2008-Estimates-And-Supplementary-Detail.pdf#page=160",
+      "estimate": {
+        "values": [
+          668000,
+          1075000,
+          1255000,
+          670000,
+          740000,
+          1295000,
+          185000,
+          640000,
+          205000
+        ],
+        "total": 6733000
+      },
+      "actual": {
+        "values": [
+          653800,
+          1011900,
+          1100900,
+          654000,
+          786700,
+          1473800,
+          188700,
+          782100,
+          184100
+        ],
+        "total": 6836000
+      }
+    },
+    {
+      "fiscalYear": "2007-08",
+      "fromBudget": "2009-10",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Program Expenses",
+      "pdfPage": 143,
+      "printedPage": "23.6",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2009-Estimates-And-Supplementary-Detail.pdf#page=143",
+      "estimate": {
+        "values": [
+          703000,
+          1107000,
+          1221000,
+          705000,
+          770000,
+          1525000,
+          188000,
+          720000,
+          188000
+        ],
+        "total": 7127000
+      },
+      "actual": {
+        "values": [
+          729000,
+          1222500,
+          1382700,
+          677200,
+          825600,
+          1892900,
+          189300,
+          831800,
+          335000
+        ],
+        "total": 8086000
+      }
+    },
+    {
+      "fiscalYear": "2008-09",
+      "fromBudget": "2009-10",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Program Expenses",
+      "pdfPage": 143,
+      "printedPage": "23.6",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2009-Estimates-And-Supplementary-Detail.pdf#page=143",
+      "estimate": {
+        "values": [
+          673800,
+          1230800,
+          1290600,
+          649000,
+          837100,
+          1524800,
+          200000,
+          791300,
+          162600
+        ],
+        "total": 7360000
+      },
+      "actual": {
+        "values": [
+          760900,
+          1606400,
+          1639400,
+          742400,
+          779600,
+          1760700,
+          188700,
+          762700,
+          210200
+        ],
+        "total": 8451000
+      }
+    },
+    {
+      "fiscalYear": "2009-10",
+      "fromBudget": "2010-11",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Programs and Services",
+      "pdfPage": 202,
+      "printedPage": "22.10",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2010-Estimates-And-Sup-Detail.pdf#page=202",
+      "estimate": {
+        "values": [
+          770000,
+          1573000,
+          1483000,
+          709000,
+          775000,
+          1775000,
+          200000,
+          797000,
+          168000
+        ],
+        "total": 8250000
+      },
+      "forecast": {
+        "values": [
+          877000,
+          1447000,
+          1426000,
+          769000,
+          814000,
+          1891000,
+          192000,
+          771000,
+          201000
+        ],
+        "total": 8388000
+      }
+    },
+    {
+      "fiscalYear": "2010-11",
+      "fromBudget": "2011-12",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Programs and Services",
+      "pdfPage": 220,
+      "printedPage": "24.8",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2011-Estimates-And-Supp-Detail.pdf#page=220",
+      "estimate": {
+        "values": [
+          847000,
+          1266000,
+          1445000,
+          743000,
+          790000,
+          1864000,
+          162000,
+          812000,
+          160000
+        ],
+        "total": 8089000
+      },
+      "forecast": {
+        "values": [
+          810000,
+          1241000,
+          1281000,
+          864000,
+          877000,
+          2015000,
+          210000,
+          752000,
+          244000
+        ],
+        "total": 8294000
+      }
+    },
+    {
+      "fiscalYear": "2011-12",
+      "fromBudget": "2012-13",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Programs and Services",
+      "pdfPage": 187,
+      "printedPage": "21.8",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2012-Estimates-And-Supplementary-Detail.pdf#page=187",
+      "estimate": {
+        "values": [
+          827000,
+          1438000,
+          1244000,
+          831000,
+          817000,
+          2005000,
+          190000,
+          752000,
+          185000
+        ],
+        "total": 8289000
+      },
+      "forecast": {
+        "values": [
+          800000,
+          1252000,
+          1254000,
+          870000,
+          853000,
+          2203000,
+          190000,
+          790000,
+          377000
+        ],
+        "total": 8589000
+      }
+    },
+    {
+      "fiscalYear": "2012-13",
+      "fromBudget": "2013-14",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Programs and Services",
+      "pdfPage": 189,
+      "printedPage": "21.8",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/budget-archive/Budget-2013-Estimates-and-Supplementary-Detail.pdf#page=189",
+      "estimate": {
+        "values": [
+          827000,
+          1438000,
+          1244000,
+          831000,
+          817000,
+          2005000,
+          190000,
+          752000,
+          203000
+        ],
+        "total": 8307000
+      },
+      "forecast": {
+        "values": [
+          810000,
+          1120000,
+          1219000,
+          950000,
+          840000,
+          2236000,
+          175000,
+          970000,
+          320000
+        ],
+        "total": 8640000
+      }
+    },
+    {
+      "fiscalYear": "2013-14",
+      "fromBudget": "2014-15",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Programs and Services",
+      "pdfPage": 205,
+      "printedPage": "23.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-803/estimates-and-supplementary-detail.pdf#page=205",
+      "estimate": {
+        "values": [
+          772000,
+          1142000,
+          1187000,
+          872000,
+          847000,
+          2232000,
+          177000,
+          827000,
+          260000
+        ],
+        "total": 8316000
+      },
+      "forecast": {
+        "values": [
+          824000,
+          1140000,
+          1380000,
+          1000000,
+          888000,
+          2204000,
+          177000,
+          937000,
+          160000
+        ],
+        "total": 8710000
+      }
+    },
+    {
+      "fiscalYear": "2014-15",
+      "fromBudget": "2014-15",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Programs and Services",
+      "pdfPage": 205,
+      "printedPage": "23.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-803/estimates-and-supplementary-detail.pdf#page=205",
+      "estimate": {
+        "values": [
+          802000,
+          1149000,
+          1280000,
+          920000,
+          864000,
+          2259000,
+          175000,
+          879000,
+          241000
+        ],
+        "total": 8569000
+      }
+    },
+    {
+      "fiscalYear": "2015-16",
+      "fromBudget": "2016-17",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Programs and Services",
+      "pdfPage": 190,
+      "printedPage": "22.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-810/estimates-and-supplementary-detail.pdf#page=190",
+      "estimate": {
+        "values": [
+          826000,
+          1163000,
+          1280000,
+          940000,
+          876000,
+          2161000,
+          177000,
+          893000,
+          228000
+        ],
+        "total": 8544000
+      },
+      "forecast": {
+        "values": [
+          900000,
+          1285000,
+          1485000,
+          960000,
+          900000,
+          2093000,
+          177000,
+          1150000,
+          450000
+        ],
+        "total": 9400000
+      }
+    },
+    {
+      "fiscalYear": "2016-17",
+      "fromBudget": "2017-18",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Programs and Services",
+      "pdfPage": 187,
+      "printedPage": "22.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-813/budget-2017-2018-estimates-and-supplementary-detail.pdf#page=187",
+      "estimate": {
+        "values": [
+          826000,
+          1163000,
+          1280000,
+          940000,
+          876000,
+          2161000,
+          177000,
+          893000,
+          228000
+        ],
+        "total": 8544000
+      },
+      "actual": {
+        "values": [
+          1006000,
+          1251000,
+          1572000,
+          1027000,
+          940000,
+          2146000,
+          180000,
+          874000,
+          268000
+        ],
+        "total": 9264000
+      }
+    },
+    {
+      "fiscalYear": "2017-18",
+      "fromBudget": "2018-19",
+      "department": "Transportation and Infrastructure Renewal",
+      "basis": "Programs and Services",
+      "pdfPage": 189,
+      "printedPage": "22.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-1292/budget-2018-19-estimates-and-supplementary-detail.pdf#page=189",
+      "estimate": {
+        "values": [
+          826000,
+          1163000,
+          1340000,
+          940000,
+          876000,
+          2101000,
+          177000,
+          893000,
+          228000
+        ],
+        "total": 8544000
+      },
+      "forecast": {
+        "values": [
+          941000,
+          1298000,
+          1396000,
+          1007000,
+          967000,
+          2037000,
+          215000,
+          1001000,
+          168000
+        ],
+        "total": 9030000
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "source": "Government of Nova Scotia, Transportation and Infrastructure Renewal",
+  "credit": "Crown copyright © Government of Nova Scotia",
+  "copyrightUrl": "https://www.novascotia.ca/copyright",
+  "retrieved": "2026-12-18",
+  "sources": [
+    {
+      "year": 2011,
+      "id": "dz43-h7cb",
+      "request": "2017-05534-TIR",
+      "closed": "2018-01-10",
+      "publicationDate": "2019-01-04",
+      "landing": "https://openinformation.novascotia.ca/FOI-Requests/2017-05534-TIR/dz43-h7cb",
+      "url": "https://openinformation.novascotia.ca/download/dz43-h7cb/application%2Fpdf",
+      "sha256": "60c7b61d398ccf62ce4e25eb2b53df12eed98dbd7c5a463a9ce4ff677cf262ec",
+      "rows": [
+        {"service": "Englishtown", "orders": 48, "cad": 146678, "hours": 1240.0, "page": 6, "costCentre": "203355", "vessels": ["Torquil MacLean"]},
+        {"service": "Little Narrows", "orders": 17, "cad": 95188, "hours": 837.5, "page": 6, "costCentre": "203356", "vessels": ["Caolas Silis"]},
+        {"service": "Petit Passage", "orders": 35, "cad": 324551, "hours": 1868.5, "page": 6, "costCentre": "203357", "vessels": ["Petit Princess"]},
+        {"service": "Grand Passage", "orders": 27, "cad": 181665, "hours": 1300.5, "page": 6, "costCentre": "203358", "vessels": ["Joe Casey"]},
+        {"service": "LaHave", "orders": 18, "cad": 152535, "hours": 1045.0, "page": 6, "costCentre": "203359", "vessels": ["Brady Himmelman"]},
+        {"service": "Tancook", "orders": 23, "cad": 50612, "hours": 477.5, "page": 6, "costCentre": "203360", "vessels": ["William G. Ernst"]},
+        {"service": "Country Harbour", "orders": 14, "cad": 46466, "hours": 358.5, "page": 6, "costCentre": "203361", "vessels": ["Stormont II"]},
+        {"service": "Spares", "orders": 38, "cad": 254389, "hours": 1651.0, "page": 6, "costCentre": "203363", "vessels": ["Spray", "Scotian"]},
+        {"service": "Fleet", "orders": 220, "cad": 1252084, "hours": 8778.5, "page": 6}
+      ]
+    },
+    {
+      "year": 2012,
+      "id": "wnrs-awqj",
+      "request": "2017-05533-TIR",
+      "closed": "2018-01-10",
+      "publicationDate": "2019-01-04",
+      "landing": "https://openinformation.novascotia.ca/FOI-Requests/2017-05533-TIR/wnrs-awqj",
+      "url": "https://openinformation.novascotia.ca/download/wnrs-awqj/application%2Fpdf",
+      "sha256": "c885c2c1c72d5f94fd7efa2c99345bbe5b06e20c04971b3d9c2159856ec24a4d",
+      "rows": [
+        {"service": "Englishtown", "orders": 51, "cad": 171793, "hours": 1490.88, "page": 7, "costCentre": "203355", "vessels": ["Torquil MacLean"]},
+        {"service": "Little Narrows", "orders": 20, "cad": 83776, "hours": 794.0, "page": 7, "costCentre": "203356", "vessels": ["Caolas Silis"]},
+        {"service": "Petit Passage", "orders": 33, "cad": 138470, "hours": 691.0, "page": 7, "costCentre": "203357", "vessels": ["Petit Princess"]},
+        {"service": "Grand Passage", "orders": 18, "cad": 133660, "hours": 851.5, "page": 7, "costCentre": "203358", "vessels": ["Joe Casey"]},
+        {"service": "LaHave", "orders": 35, "cad": 151056, "hours": 1023.5, "page": 7, "costCentre": "203359", "vessels": ["Brady Himmelman"]},
+        {"service": "Tancook", "orders": 37, "cad": 151070, "hours": 1009.5, "page": 7, "costCentre": "203360", "vessels": ["William G. Ernst"]},
+        {"service": "Country Harbour", "orders": 10, "cad": 56594, "hours": 477.0, "page": 7, "costCentre": "203361", "vessels": ["Stormont II"]},
+        {"service": "Spares", "orders": 46, "cad": 155356, "hours": 1451.34, "page": 7, "costCentre": "203363", "vessels": ["Spray", "Scotian"]},
+        {"service": "Fleet", "orders": 250, "cad": 1041775, "hours": 7788.72, "page": 7}
+      ]
+    },
+    {
+      "year": 2013,
+      "id": "xgww-c63v",
+      "request": "2017-05532-TIR",
+      "closed": "2018-01-10",
+      "publicationDate": "2019-01-04",
+      "landing": "https://openinformation.novascotia.ca/FOI-Requests/2017-05532-TIR/xgww-c63v",
+      "url": "https://openinformation.novascotia.ca/download/xgww-c63v/application%2Fpdf",
+      "sha256": "1db2915b4e06a612ef69a936ef54a3f2279875d86d9c31178ff3df6dfbca9bfe",
+      "rows": [
+        {"service": "Englishtown", "orders": 58, "cad": 150126, "hours": 1353.0, "page": 8, "costCentre": "203355", "vessels": ["Torquil MacLean"]},
+        {"service": "Little Narrows", "orders": 43, "cad": 135271, "hours": 1335.0, "page": 8, "costCentre": "203356", "vessels": ["Caolas Silis"]},
+        {"service": "Petit Passage", "orders": 36, "cad": 242972, "hours": 1512.5, "page": 8, "costCentre": "203357", "vessels": ["Petit Princess"]},
+        {"service": "Grand Passage", "orders": 47, "cad": 219070, "hours": 1647.0, "page": 8, "costCentre": "203358", "vessels": ["Joe Casey"]},
+        {"service": "LaHave", "orders": 31, "cad": 80865, "hours": 555.0, "page": 8, "costCentre": "203359", "vessels": ["Brady Himmelman"]},
+        {"service": "Tancook", "orders": 42, "cad": 113512, "hours": 925.0, "page": 8, "costCentre": "203360", "vessels": ["William G. Ernst"]},
+        {"service": "Country Harbour", "orders": 17, "cad": 45862, "hours": 372.75, "page": 8, "costCentre": "203361", "vessels": ["Stormont II"]},
+        {"service": "Spares", "orders": 40, "cad": 105066, "hours": 978.5, "page": 8, "costCentre": "203363", "vessels": ["Spray", "Scotian"]},
+        {"service": "Fleet", "orders": 314, "cad": 1092743, "hours": 8678.75, "page": 8}
+      ]
+    },
+    {
+      "year": 2014,
+      "id": "5ke5-sveh",
+      "request": "2017-05531-TIR",
+      "closed": "2018-01-10",
+      "publicationDate": "2019-01-04",
+      "landing": "https://openinformation.novascotia.ca/FOI-Requests/2017-05531-TIR/5ke5-sveh",
+      "url": "https://openinformation.novascotia.ca/download/5ke5-sveh/application%2Fpdf",
+      "sha256": "d9a85bf0c678d22be4e559753e1b83978baf6b136a660d08bb331056afb2e4d4",
+      "rows": [
+        {"service": "Englishtown", "orders": 90, "cad": 284389, "hours": 2570.0, "page": 9, "costCentre": "203355", "vessels": ["Torquil MacLean"]},
+        {"service": "Little Narrows", "orders": 40, "cad": 68287, "hours": 591.0, "page": 9, "costCentre": "203356", "vessels": ["Caolas Silis"]},
+        {"service": "Petit Passage", "orders": 40, "cad": 312721, "hours": 1107.0, "page": 9, "costCentre": "203357", "vessels": ["Petit Princess"]},
+        {"service": "Grand Passage", "orders": 26, "cad": 94978, "hours": 833.0, "page": 9, "costCentre": "203358", "vessels": ["Joe Casey"]},
+        {"service": "LaHave", "orders": 37, "cad": 174636, "hours": 1383.5, "page": 9, "costCentre": "203359", "vessels": ["Brady Himmelman"]},
+        {"service": "Tancook", "orders": 54, "cad": 258339, "hours": 1539.5, "page": 9, "costCentre": "203360", "vessels": ["William G. Ernst"]},
+        {"service": "Country Harbour", "orders": 30, "cad": 85780, "hours": 750.0, "page": 10, "costCentre": "203361", "vessels": ["Stormont II"]},
+        {"service": "Spares", "orders": 56, "cad": 281388, "hours": 1538.5, "page": 10, "costCentre": "203363", "vessels": ["Spray", "Scotian"]},
+        {"service": "Fleet", "orders": 373, "cad": 1560518, "hours": 10312.5, "page": 10}
+      ]
+    },
+    {
+      "year": 2015,
+      "id": "rvxp-x68q",
+      "request": "2018-05753-TIR",
+      "closed": "2018-02-02",
+      "publicationDate": "2019-01-04",
+      "landing": "https://openinformation.novascotia.ca/FOI-Requests/2018-05753-TIR/rvxp-x68q",
+      "url": "https://openinformation.novascotia.ca/download/rvxp-x68q/application%2Fpdf",
+      "sha256": "723187a233d671faae195d5e8f38cbf2df4e87d744ed84528c376f7cbc7e0c16",
+      "rows": [
+        {"service": "LaHave", "orders": 43, "cad": 95851, "hours": 770.0, "page": 8, "vessels": ["Brady Himmelman"]},
+        {"service": "Little Narrows", "orders": 43, "cad": 153374, "hours": 1333.0, "page": 8, "vessels": ["Caolas Silis"]},
+        {"service": "Grand Passage", "orders": 29, "cad": 174959, "hours": 1508.0, "page": 8, "vessels": ["Joe Casey"]},
+        {"service": "Petit Passage", "orders": 26, "cad": 171665, "hours": 1217.0, "page": 8, "vessels": ["Petit Princess"]},
+        {"service": "Country Harbour", "orders": 36, "cad": 96526, "hours": 735.0, "page": 8, "vessels": ["Stormont II"]},
+        {"service": "Englishtown", "orders": 47, "cad": 108837, "hours": 1089.0, "page": 8, "vessels": ["Torquil MacLean"]},
+        {"service": "Tancook", "orders": 48, "cad": 310057, "hours": 1050.0, "page": 8, "vessels": ["William G. Ernst"]},
+        {"service": "Spares", "orders": 54, "cad": 260597, "hours": 1184.0, "page": 8, "vessels": ["Spray", "Scotian"]},
+        {"service": "Fleet", "orders": 326, "cad": 1371864, "hours": 8885.0, "page": 8}
+      ]
+    },
+    {
+      "year": 2016,
+      "id": "5vub-qwez",
+      "request": "2018-05755-TIR",
+      "closed": "2018-02-02",
+      "publicationDate": "2019-01-04",
+      "landing": "https://openinformation.novascotia.ca/FOI-Requests/2018-05755-TIR/5vub-qwez",
+      "url": "https://openinformation.novascotia.ca/download/5vub-qwez/application%2Fpdf",
+      "sha256": "2399b3c15b01569b10fe205eb9571d4b2d1d9b6834aa26008c1c7738b3b9925a",
+      "rows": [
+        {"service": "LaHave", "orders": 40, "cad": 183744, "hours": 736.0, "page": 10, "vessels": ["Brady Himmelman"]},
+        {"service": "Little Narrows", "orders": 42, "cad": 109621, "hours": 958.0, "page": 10, "vessels": ["Caolas Silis"]},
+        {"service": "Grand Passage", "orders": 78, "cad": 275090, "hours": 1855.0, "page": 10, "vessels": ["Joe Casey"]},
+        {"service": "Petit Passage", "orders": 75, "cad": 261812, "hours": 1510.0, "page": 10, "vessels": ["Petit Princess"]},
+        {"service": "Country Harbour", "orders": 37, "cad": 147640, "hours": 1238.0, "page": 10, "vessels": ["Stormont II"]},
+        {"service": "Englishtown", "orders": 54, "cad": 172379, "hours": 1266.0, "page": 10, "vessels": ["Torquil MacLean"]},
+        {"service": "Tancook", "orders": 78, "cad": 318350, "hours": 2269.0, "page": 10, "vessels": ["William G. Ernst"]},
+        {"service": "Spares", "orders": 40, "cad": 358121, "hours": 2361.0, "page": 10, "vessels": ["Spray", "Scotian"]},
+        {"service": "Fleet", "orders": 444, "cad": 1826757, "hours": 12191.0, "page": 10}
+      ]
+    },
+    {
+      "year": 2017,
+      "id": "yfw5-pvz5",
+      "request": "2018-05756-TIR",
+      "closed": "2018-02-02",
+      "publicationDate": "2019-01-04",
+      "landing": "https://openinformation.novascotia.ca/FOI-Requests/2018-05756-TIR/yfw5-pvz5",
+      "url": "https://openinformation.novascotia.ca/download/yfw5-pvz5/application%2Fpdf",
+      "sha256": "8477f1ddae22683c2dee3a09fc998626ee432709d00e93517de2a1d7e1e733f8",
+      "rows": [
+        {"service": "LaHave", "orders": 39, "cad": 130965, "hours": 759.0, "page": 10, "vessels": ["Brady Himmelman"]},
+        {"service": "Little Narrows", "orders": 45, "cad": 112859, "hours": 817.0, "page": 10, "vessels": ["Caolas Silis"]},
+        {"service": "Grand Passage", "orders": 32, "cad": 52495, "hours": 282.0, "page": 10, "vessels": ["Margaret's Justice"]},
+        {"service": "Petit Passage", "orders": 72, "cad": 363037, "hours": 1742.0, "page": 10, "vessels": ["Petit Princess"]},
+        {"service": "Country Harbour", "orders": 29, "cad": 177853, "hours": 1118.0, "page": 10, "vessels": ["Stormont II"]},
+        {"service": "Englishtown", "orders": 58, "cad": 203038, "hours": 1547.0, "page": 10, "vessels": ["Torquil MacLean"]},
+        {"service": "Tancook", "orders": 32, "cad": 84456, "hours": 459.0, "page": 10, "vessels": ["William G. Ernst"]},
+        {"service": "Spares", "orders": 75, "cad": 321519, "hours": 3540.0, "page": 10, "vessels": ["Joe Casey", "Scotian"]},
+        {"service": "Fleet", "orders": 382, "cad": 1446222, "hours": 10261.5, "page": 10}
+      ]
+    }
+  ]
+}

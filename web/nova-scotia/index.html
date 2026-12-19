@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Scotia ferry ridership, costs and budgets by crossing · Ferry Record</title>
+<meta name="description" content="Compare eight Nova Scotia ferries. Explore reported passengers, vehicles and operating costs in 2018–22, maintenance in 2011–17 and budgets since 1998–99.">
+<link rel="canonical" href="{{URL}}">
+<link rel="icon" type="image/svg+xml" href="../ferry.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./record.css">
+<script type="module" src="./record.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to records</a>
+<header><div class="wrap">
+<nav aria-label="Site"><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">Ferry Record</a>
+<a href="#archive">All figures</a><a href="#budgets">Budgets</a><a href="#maintenance">Maintenance</a>
+<a href="#sources">Sources</a></nav>
+<div class="mast"><h1>Nova Scotia ferries</h1>
+<p>How many people used each crossing, and what did it cost to run? Compare eight services in the province’s 2018–19 to 2021–22 reports.</p>
+</div></div></header>
+<main class="wrap" id="main">
+<script id="reports" type="application/json">{{DATA}}</script>
+<section id="compare" aria-label="Compare eight ferry services" hidden>
+<div class="terminal">
+<div class="ticket">
+<div class="controls">
+<label>Crossing<select id="crossing"></select></label>
+<label>Report year<select id="period"></select></label>
+</div>
+<div class="board" aria-live="polite" aria-atomic="true">
+<div id="route-number"></div><h2 id="route-name"></h2>
+<div class="facts" id="traffic"></div>
+<div class="facts" id="costs"></div>
+<p id="basis"></p>
+</div>
+<div id="checks"></div>
+<div class="ticket-foot"><a id="traffic-pdf">Ridership PDF</a><a id="op-pdf">Operations PDF</a><a id="share">Link to this view</a></div>
+</div>
+<div class="trends">
+<h2 id="chart-title">Compare crossings</h2>
+<label>Measure<select id="metric">
+<option value="passengers">Passengers · ridership</option>
+<option value="vehicles">Vehicles · ridership</option>
+<option value="gross">Gross expense · operations</option>
+<option value="voyages">Voyages · operations</option>
+</select></label>
+<p id="chart-note"></p>
+<div id="ranking" role="group" aria-labelledby="chart-title"></div>
+</div>
+</div>
+<div class="actions"><h2 id="history-title">Four years at this crossing</h2>
+<a id="budget-link" href="#budgets">Budget for this crossing</a><a href="./ferry-record.csv" download>Download all 32 records (CSV)</a></div>
+<p id="change"></p>
+<div class="scroll" role="region" tabindex="0" aria-labelledby="history-title">
+<table id="history"><thead><tr><th scope="col">Year</th><th scope="col">Passengers</th><th scope="col">Vehicles</th>
+<th scope="col">Gross expense</th><th scope="col">Unit cost</th><th scope="col">NS contribution</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="hint">Traffic comes from the ridership release. Dollar figures and units come from the operations tables. A dash means the measure is unavailable. Select a year to see checks for that row.</p>
+</section>
+<section id="archive"><h2>What counts as a customer?</h2>
+<div class="terminal">
+<div>
+<p>Cable ferries quote costs per vehicle. Island tables combine “vehicle/passenger” in one heading. At Petit Passage, the published contribution works out to $15.86 per passenger in 2018–19 and $29.48 per vehicle the next year. The unit changed, so the two figures can’t measure a price increase.</p>
+<p>For island services, we infer a unit only when exactly one count in that operations row reproduces the printed rate to the cent. We check gross expense for unit cost and net cost for the provincial contribution. Riders can make multiple crossings.</p>
+</div>
+<div>{{TOTALS}}</div>
+</div>
+<p class="feature"><strong>What about 2022?</strong> The final column is 2021–22. Nova Scotia’s <a href="https://news.novascotia.ca/en/2022/09/09/public-accounts-2021-2022-released">fiscal year ended March 31, 2022</a>. The tables give no monthly breakdown to establish uninterrupted coverage or a January–December 2022 total.</p>
+<h3>Read the original figures by year</h3>
+<p>Passenger and vehicle counts come from the ridership table. Voyages, expenses and rates come from operations. Tancook and Pictou Island are marked passenger only in ridership. Dashes indicate missing or inapplicable entries. Open a year to see discrepancies.</p>
+{{ARCHIVE}}
+<p><a href="./ferry-record.csv" download>Download ridership and operations with checks (CSV)</a></p>
+</section>
+<section id="budgets"><h2>What did the province budget?</h2>
+<p>Open a service to compare 29 fiscal years. Choose any dollar figure to see the source page. The estimate is the planned amount. A forecast revises that plan. Only 12 years have a column labelled Actual. For example, the province first budgeted $9,261,000 for 2025–26 and later forecast $12,000,000. The 2026–27 budget gives that forecast for 2025–26. Final spending can differ from both figures.</p>
+<p>The total includes a separate relief ferry. Before 2006–07 the heading was “Net Program Expenses”. Compare across that change with care. Figures are in dollars of the year shown, converted from thousands.</p>
+<p class="hint">A dash means no figure in this series. The <a href="https://www.novascotia.ca/budget-documents-archive">archive’s 2015 budget link</a> was unavailable, leaving only the estimate for 2014–15. The last budget is 2026–27. Its estimate has no later forecast here.</p>
+{{BUDGETS}}
+<p><a href="./budgets.csv" download>Download estimates, forecasts and actuals (CSV)</a></p>
+</section>
+{{MAINTENANCE}}
+<section id="sources"><h2>How the records fit together</h2>
+<p><strong>Public Works releases</strong> · {{SOURCES}}. Dates are portal publication dates. We checked the releases on December 18, 2026.</p>
+<p>The funding and unit cost responses reproduce the same twelve pages of tables. We use one copy. The combined sheets on pages 8 and 11 both say 2020–21 and give different totals. Only the individual service pages supply operating figures here. The totals above come from the separate ridership release and reconcile to its rows.</p>
+<p>In 2021–22, all eight operations passenger counts differ from ridership. Seven repeat the prior year’s passenger and gross expense figures. All eight voyage counts repeat. We preserve the reported values, flag conflicts and never divide costs by counts taken from the other release.</p>
+<p>Nova Scotia <a href="https://news.novascotia.ca/en/2021/06/19/province-removes-provincial-ferry-fees">suspended fares in March 2020 and announced permanent removal in June 2021</a>. Only the first two years have a separate contribution line by service. Missing revenue stays blank. Gross expenses include costs before revenue and cannot establish the subsidy paid.</p>
+<p>The reports use both Petit and Petite Passage, and both Tancook Ferry and Tancook Island. The CSV preserves each ridership label. The <a href="https://data.novascotia.ca/Roads-Driving-and-Transport/Ferry-Schedules/7izn-s679">provincial fleet directory</a> identifies four cable and three self-propelled services. The releases also include Pictou Island. Fleet types only · Contains information licensed under the <a href="https://support.novascotia.ca/services/open-data-portal-licence">Open Government Licence – Nova Scotia</a>.</p>
+<p><a href="../routes/sailing-status/">Find a ferry schedule</a> · <a href="/ferrycountss/">See Halifax harbour ferry boardings</a> · <a href="../route-finances/">Explore BC Ferries finances</a></p>
+</section>
+</main>
+<footer class="wrap"><p>Historical public records · <a href="https://www.novascotia.ca/copyright">Crown copyright © Government of Nova Scotia</a>.
+Independent, unofficial analysis by CoolCode. The province is unaffiliated and has not endorsed this tool. The original PDFs remain with the province.</p>
+<p>Selections are stored in the page address for sharing. Comparisons run in your browser. Source links open the publishers’ sites.</p>
+<a href="https://github.com/jsdyer/ferryrecord">Source code and methods</a></footer>
+</body></html>

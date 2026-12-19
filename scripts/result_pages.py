@@ -58,6 +58,8 @@ def publish(stage, tool, folder, directory_title, directory_intro, records, *, g
     body = '<ul>' + '\n'.join(entries) + '</ul>'
     if (stage / "route-finances/index.html").is_file():
         body = '<p>' + link("../route-finances/", "Which BC Ferries routes make money? Explore fees, funding and earnings") + '</p>' + body
+    if (stage / "nova-scotia/index.html").is_file():
+        body += '<p>' + link("../nova-scotia/", "Nova Scotia ferry ridership, operating costs and budgets") + '</p>'
     if guide:
         key, label = guide
         if not (directory / key / "index.html").is_file():

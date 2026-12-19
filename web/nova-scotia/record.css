@@ -1,0 +1,44 @@
+[hidden]{display:none}
+p,.mast p{max-width:46rem}
+.terminal>*{min-width:0}
+#compare .ticket .controls label:first-child{flex-basis:12.5rem}
+#compare .facts{margin-top:1rem;gap:.75rem 1.7rem}
+#costs .fact strong{font-size:1.38rem;color:var(--foam)}
+#costs .fact{flex:1 1 8rem}
+#basis{margin-bottom:0;color:#dbf4f7;font-size:.95rem}
+#checks:not(:empty){padding:.5rem 1.1rem;background:#fff1dc;color:#57360d;border-left:5px solid #b54d0e;font-size:.93rem}
+#checks p{margin:.35rem 0}
+#chart-title{margin-bottom:.85rem}
+#ranking button{display:grid;grid-template-columns:9rem minmax(1rem,1fr) 6rem;align-items:center;gap:.5rem;width:100%;font-weight:500;font-size:.96rem;padding:.55rem .45rem;border:1px solid transparent;border-bottom-color:#dce7e8;background:white;color:var(--navy);text-align:left;font-variant-numeric:tabular-nums}
+#ranking button:hover{border-color:var(--sea)}
+#ranking strong{text-align:right}
+#ranking button[aria-pressed=true]{background:var(--navy);color:white}
+#ranking button[aria-pressed=true] .track{background:#40667a}
+#ranking button[aria-pressed=true] .track span{background:var(--orange)}
+#history th button{color:inherit;border:0;text-decoration:underline;background:none;min-height:2.1rem;white-space:nowrap}
+#history td{white-space:normal;min-width:7rem}
+#history td:nth-last-child(-n+2){min-width:10rem}
+#history th[scope=row],#archive th[scope=row],#budgets th[scope=row]{position:sticky;left:0;background:white}
+#history .chosen th{background:#ffe6cc}
+#archive details td{min-width:6.8rem}
+#archive details td:nth-last-child(-n+2){min-width:10rem}
+#archive .terminal{align-items:center}
+details{background:white;padding:.8rem 1rem;margin:.5rem 0;border:1px solid var(--line);border-radius:.45rem}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details[open]>summary{color:var(--sea)}
+details li{margin-bottom:.38rem}
+#maintenance .track{margin-top:.2rem;height:.55rem}
+#maintenance .trends h3{margin-top:0}
+@media(max-width:1100px){
+  #ranking button{grid-template-columns:1fr auto;gap:.24rem}
+  #ranking .track{grid-column:1/-1;grid-row:2;height:.56rem}
+}
+@media(max-width:620px){
+  #compare .ticket .controls{display:grid;grid-template-columns:1fr}
+  #compare .facts{gap:.8rem 1.2rem}
+  #compare .fact:first-child{flex-basis:auto}
+  #compare .fact strong{font-size:1.24rem}
+  #compare .fact span{font-size:.86rem}
+  #maintenance .terminal{gap:0}
+  details,.trends details{padding:.65rem}
+}

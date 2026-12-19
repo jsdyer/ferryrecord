@@ -1,6 +1,6 @@
 # Ferry Record
 
-Choose a BC Ferries route and compare its activity with the same quarter a year earlier. Download its reported history or explore the separate 2013 Bowen Island passenger-service appendix.
+Explore [Nova Scotia ferry reports, budgets and repairs](https://coolcode.ca/ferryrecord/nova-scotia/) or choose a BC Ferries route and compare its activity with the same quarter a year earlier. Download its reported history or explore the separate 2013 Bowen Island passenger-service appendix.
 
 [Open Ferry Record](https://coolcode.ca/ferryrecord/)
 
@@ -11,6 +11,7 @@ Select a passenger bar to see that quarter’s figures and the difference from a
 Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading.
 Search the ferry guide by port, province or highway. Try Highway 42 for the Riverhurst ferry or Caribou for the crossing to Prince Edward Island.
 Open Which routes make money? and select Route 30 in fiscal 2026. Its regulatory earnings were positive while its IFRS result was negative. Compare the funding lines or try one qualifying cancelled round trip on two routes to see how much the contract rates differ. Compare passengers per reported round trip for the same quarter across years. Each point combines both directions.
+In Nova Scotia ferries, compare Petit Passage in 2018–19 and 2019–20. The contribution changes from $15.86 per passenger to $29.48 per vehicle. Open a year to check the units, then compare the original budget with the later forecast.
 <!-- /coolcode:guide -->
 
 [Browse quarterly service figures by ferry route](https://coolcode.ca/ferryrecord/routes/). Each data build publishes the observation history, original source links and a project sitemap from the checked-in edition.
@@ -22,6 +23,17 @@ The operating series starts with the quarter ending June 30, 2024. The first edi
 The public report index supplies additional quarters. The importer keeps previously indexed quarters, checks that the passenger and round-trip tables agree on route identifiers, and verifies the historical briefing. The latter’s reported 2013 departure times describe services at the time of the briefing.
 
 [BC Ferries operations reports](https://www.bcferries.com/in-the-community/resources) · [Bowen Island briefing, disclosure page 68](https://docs.openinfo.gov.bc.ca/d32738014a_response_package_tra-2014-00083.pdf#page=17)
+
+## Nova Scotia archives
+
+The [provincial ferry explorer](https://coolcode.ca/ferryrecord/nova-scotia/) uses historical editions reviewed on 18 December 2026. The weekly refresh covers BC. Nova Scotia is a fixed archive and does not describe today’s sailings.
+
+- **Ridership and operations.** [2022-01607-DPW, p. 2](https://openinformation.novascotia.ca/download/j2cu-gpra/application%2Fpdf#page=2) supplies reported passengers and vehicles for the four periods labelled 2018–19 through 2021–22. The exact months covered are unspecified. Vehicle totals exclude two passenger-only services. The [funding](https://openinformation.novascotia.ca/download/kka5-6gcb/application%2Fpdf) and [unit cost](https://openinformation.novascotia.ca/download/ccub-49y6/application%2Fpdf) releases have identical rendered pages 2–13. Use the route rows once. Exclude combined summaries, including two different pages headed 2020–21. Both Petit/Petite Passage and the Tancook names are matched explicitly.
+- **Units and discrepancies.** Use only related figures from the same operations row to check unit costs against gross and contribution against net. Cable rows specify vehicle. Island rows require a unique match to the cent with the operation’s own passenger or vehicle count. The comparison retains the printed amount when checks disagree and identifies the exception. No service-level contribution is reported for the last two periods. No missing figure is filled from another source.
+- **Reproduce the extract.** Download the three linked PDFs as j2cu-gpra.pdf, kka5-6gcb.pdf and ccub-49y6.pdf in a temporary directory. Run `python3 scripts/ns_import.py /path/to/directory` with Poppler installed. Hash checks reject a changed edition. The standard build validates the saved extract offline and generates an annotated CSV. Only numerical records and source references are included here.
+- **Budgets.** Read the Ferry Enterprises rows in the [budget archive](https://www.novascotia.ca/budget-documents-archive) and later Estimates and Supplementary Detail editions. The historical file stores nominal CAD converted from thousands. The 2018–19 onward file stores thousands as printed and the builder converts them once. Earlier comparisons use the columns printed together. From 2018–19, an estimate comes from that year’s budget and the following edition supplies its forecast. The printed basis changes in 2006–07. The archive’s 2015 PDF and ZIP were unavailable on review, so 2014–15 has an estimate alone. The last estimate is 2026–27. Twelve fiscal years have actuals. Totals include the relief ferry. Never sum a total row with its components.
+- **Fleet maintenance.** The 2011–2017 releases are calendar-year snapshots. The [saved index](web/data/ns-maintenance.json) preserves PDF links, hashes, request IDs and page numbers. Compare the printed summaries for seven services, spares and the fleet separately. Some details disagree with the summaries. Maintenance hours can include work while another vessel operated. They cannot measure downtime.
+- **Attribution.** [Crown copyright © Government of Nova Scotia](https://www.novascotia.ca/copyright). The source publications remain with the province. This independent, non-commercial analysis has no government affiliation or endorsement. [Fleet types](https://data.novascotia.ca/Roads-Driving-and-Transport/Ferry-Schedules/7izn-s679) only · Contains information licensed under the [Open Government Licence – Nova Scotia](https://support.novascotia.ca/services/open-data-portal-licence).
 
 ## Refresh and verification
 

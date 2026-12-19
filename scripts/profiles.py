@@ -5,6 +5,7 @@ from urllib.parse import urlencode
 from result_pages import link, publish, table
 from sailing_guides import publish_guides
 from finance_pages import publish_finances
+from ns_reports import publish_ns
 
 
 def number(value):
@@ -52,4 +53,4 @@ def publish_profiles(stage, tool):
     publish(stage, tool, "routes", "BC Ferries passenger counts and round trips by route",
             "Choose a route for the operator’s quarterly passenger counts, round trips and vehicle capacity figures.", records,
             guide=("sailing-status", "Find ferry schedules and operator updates by crossing"),
-            extra_urls=publish_guides(stage, tool) + [finance_url,"https://coolcode.ca" + tool["url"]])
+            extra_urls=publish_guides(stage, tool) + [finance_url, publish_ns(stage, tool), "https://coolcode.ca" + tool["url"]])

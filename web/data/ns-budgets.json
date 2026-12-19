@@ -1,0 +1,337 @@
+{
+  "title": "Nova Scotia budgets · Ferry Enterprises",
+  "unit": "CAD thousands",
+  "source": "Government of Nova Scotia, Estimates and Supplementary Detail, Ferry Enterprises",
+  "copyright": "Crown copyright © Government of Nova Scotia",
+  "terms": "https://www.novascotia.ca/copyright",
+  "retrieved": "2026-12-18",
+  "notes": [
+    "Fiscal years run April through March. Estimates are from each budget. Forecasts are for the same year in the next budget. Neither column reports actual spending or subsidy per passenger.",
+    "The total includes the Provincial Relief Ferry, a separate budget line alongside the eight crossings.",
+    "The last year has no following budget forecast in this series."
+  ],
+  "lines": [
+    "Country Harbour Ferry",
+    "Englishtown Ferry",
+    "Grand Passage Ferry",
+    "LaHave Ferry",
+    "Little Narrows Ferry",
+    "Petite Passage Ferry",
+    "Pictou Island Ferry",
+    "Tancook Ferry",
+    "Provincial Relief Ferry"
+  ],
+  "years": [
+    {
+      "fiscalYear": "2018-19",
+      "department": "Transportation and Infrastructure Renewal",
+      "published": "2018-03-20",
+      "pdfPage": 189,
+      "printedPage": "22.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-1292/budget-2018-19-estimates-and-supplementary-detail.pdf#page=189",
+      "estimate": {
+        "values": [
+          930,
+          1154,
+          1453,
+          950,
+          869,
+          1985,
+          200,
+          808,
+          300
+        ],
+        "total": 8649
+      },
+      "forecast": {
+        "values": [
+          1074,
+          1220,
+          1573,
+          1023,
+          1010,
+          2461,
+          222,
+          1057,
+          260
+        ],
+        "total": 9900
+      }
+    },
+    {
+      "fiscalYear": "2019-20",
+      "department": "Transportation and Infrastructure Renewal",
+      "published": "2019-03-26",
+      "pdfPage": 206,
+      "printedPage": "22.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-1690/budget-2019-20-estimates-and-supplementary-detail.pdf#page=206",
+      "estimate": {
+        "values": [
+          919,
+          1155,
+          1390,
+          927,
+          865,
+          2047,
+          222,
+          995,
+          260
+        ],
+        "total": 8780
+      },
+      "forecast": {
+        "values": [
+          1108,
+          1690,
+          1541,
+          1195,
+          1230,
+          2188,
+          225,
+          1193,
+          270
+        ],
+        "total": 10640
+      }
+    },
+    {
+      "fiscalYear": "2020-21",
+      "department": "Transportation and Infrastructure Renewal",
+      "published": "2020-02-25",
+      "pdfPage": 199,
+      "printedPage": "22.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-2045/estimates-supplementary-detail-budget-2020-21-en.pdf#page=199",
+      "estimate": {
+        "values": [
+          922,
+          1220,
+          1392,
+          939,
+          966,
+          1945,
+          224,
+          949,
+          270
+        ],
+        "total": 8827
+      },
+      "forecast": {
+        "values": [
+          1055,
+          1589,
+          1810,
+          1061,
+          1158,
+          2390,
+          224,
+          1246,
+          270
+        ],
+        "total": 10803
+      }
+    },
+    {
+      "fiscalYear": "2021-22",
+      "department": "Transportation and Active Transit",
+      "published": "2021-03-25",
+      "pdfPage": 208,
+      "printedPage": "23.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-2634/estimates-and-supplementary-detail-budget-2021-2022-en.pdf#page=208",
+      "estimate": {
+        "values": [
+          1071,
+          1323,
+          1594,
+          837,
+          921,
+          1775,
+          187,
+          1004,
+          104
+        ],
+        "total": 8816
+      },
+      "forecast": {
+        "values": [
+          1266,
+          1505,
+          1794,
+          961,
+          1017,
+          2181,
+          337,
+          1213,
+          204
+        ],
+        "total": 10478
+      }
+    },
+    {
+      "fiscalYear": "2022-23",
+      "department": "Public Works",
+      "published": "2022-03-29",
+      "pdfPage": 169,
+      "printedPage": "19.10",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-3058/estimates-and-supplementary-detail-budget-2022-2023-en.pdf#page=169",
+      "estimate": {
+        "values": [
+          1019,
+          1320,
+          1600,
+          830,
+          920,
+          1770,
+          224,
+          1000,
+          150
+        ],
+        "total": 8833
+      },
+      "forecast": {
+        "values": [
+          1299,
+          1700,
+          2070,
+          997,
+          1200,
+          2257,
+          224,
+          1210,
+          150
+        ],
+        "total": 11107
+      }
+    },
+    {
+      "fiscalYear": "2023-24",
+      "department": "Public Works",
+      "published": "2023-03-23",
+      "pdfPage": 180,
+      "printedPage": "19.10",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-3543/estimates-and-supplementary-detail-budget-2023-2024-en.pdf#page=180",
+      "estimate": {
+        "values": [
+          1099,
+          1373,
+          1648,
+          840,
+          932,
+          1831,
+          274,
+          1007,
+          150
+        ],
+        "total": 9154
+      },
+      "forecast": {
+        "values": [
+          1528,
+          1881,
+          2268,
+          1197,
+          1221,
+          2515,
+          318,
+          1391,
+          306
+        ],
+        "total": 12625
+      }
+    },
+    {
+      "fiscalYear": "2024-25",
+      "department": "Public Works",
+      "published": "2024-02-29",
+      "pdfPage": 191,
+      "printedPage": "20.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-805/estimates-and-supplementary-detail-budget-2024-2025-en.pdf#page=191",
+      "estimate": {
+        "values": [
+          994,
+          1458,
+          1552,
+          968,
+          918,
+          1740,
+          320,
+          1146,
+          145
+        ],
+        "total": 9241
+      },
+      "forecast": {
+        "values": [
+          1171,
+          1709,
+          1897,
+          1164,
+          1125,
+          2221,
+          291,
+          1290,
+          316
+        ],
+        "total": 11184
+      }
+    },
+    {
+      "fiscalYear": "2025-26",
+      "department": "Public Works",
+      "published": "2025-02-18",
+      "pdfPage": 187,
+      "printedPage": "22.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-3890/budget-estimates-2025-26-en.pdf#page=187",
+      "estimate": {
+        "values": [
+          924,
+          1483,
+          1576,
+          923,
+          923,
+          1855,
+          290,
+          1111,
+          176
+        ],
+        "total": 9261
+      },
+      "forecast": {
+        "values": [
+          1313,
+          1875,
+          2003,
+          1223,
+          1016,
+          2388,
+          298,
+          1509,
+          375
+        ],
+        "total": 12000
+      }
+    },
+    {
+      "fiscalYear": "2026-27",
+      "department": "Public Works",
+      "published": "2026-02-23",
+      "pdfPage": 188,
+      "printedPage": "22.9",
+      "url": "https://www.novascotia.ca/sites/default/files/documents/7-4172/budget-estimates-2026-27-en.pdf#page=188",
+      "estimate": {
+        "values": [
+          988,
+          1516,
+          1744,
+          934,
+          838,
+          2111,
+          298,
+          1118,
+          398
+        ],
+        "total": 9945
+      },
+      "forecast": null
+    }
+  ]
+}

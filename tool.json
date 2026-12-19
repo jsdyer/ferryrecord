@@ -1,7 +1,7 @@
 {
   "id": "ferryrecord",
   "title": "Ferry Record",
-  "description": "Compare BC Ferries traffic, route earnings, public funding and cancellation fees. Find sailing schedules and operator updates in eight Canadian provinces.",
+  "description": "Compare BC Ferries traffic and finances, explore Nova Scotia ferry ridership, budgets and repairs, and find schedules across eight provinces.",
   "category": "places",
   "tags": [
     "BC Ferries",
@@ -20,7 +20,15 @@
     "route earnings",
     "ferry subsidies",
     "cancellation penalties",
-    "operating expenses"
+    "operating expenses",
+    "Nova Scotia",
+    "ferry ridership",
+    "ferry maintenance",
+    "Tancook Island",
+    "Petit Passage",
+    "Bay Ferries",
+    "sailing status",
+    "Wollaston Lake"
   ],
   "icon": "route",
   "url": "/ferryrecord/",
@@ -29,7 +37,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "BC Ferries reports supply quarterly traffic, annual route statements and the contract fee reduction schedule. The optional sailing lookup uses an unofficial feed. Crossing guides link to operators.",
+    "detail": "BC Ferries reports cover traffic, route finances and contract fees. Nova Scotia releases and budgets cover historical ferry service and maintenance. Sailing guides link to operators. Optional BC lookup uses an unofficial feed.",
     "cadence": "Weekly",
     "probes": [
       {

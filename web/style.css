@@ -6,7 +6,7 @@
   --line:#bfd1d6;
   color:#132f40;
   background:#f2f7f7;
-  font:1rem/1.5 system-ui,sans-serif;
+  font:1rem/1.5 Arial,Helvetica,sans-serif;
 }
 * { box-sizing:border-box }
 body { margin:0 }
@@ -37,6 +37,7 @@ input,select,button {
 }
 label input,label select { width:100%; margin-top:.2rem; display:block; font-weight:500 }
 button,select { cursor:pointer }
+select { padding-block:0; min-height:2.875rem; line-height:1.25 }
 button { font-weight:650; background:var(--navy); border-color:var(--navy); color:white }
 button:hover { background:#005a72 }
 button:disabled { opacity:.7; cursor:wait }
