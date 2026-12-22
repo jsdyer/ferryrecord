@@ -1,7 +1,7 @@
 {
   "id": "ferryrecord",
   "title": "Ferry Record",
-  "description": "Compare BC Ferries traffic and finances, explore Nova Scotia ferry ridership, budgets and repairs, and find schedules across eight provinces.",
+  "description": "Compare Vancouver–Nanaimo ferries door to door. Explore BC and Nova Scotia ferry traffic and finances or find sailing guides across eight provinces.",
   "category": "places",
   "tags": [
     "BC Ferries",
@@ -28,7 +28,14 @@
     "Petit Passage",
     "Bay Ferries",
     "sailing status",
-    "Wollaston Lake"
+    "Wollaston Lake",
+    "Nanaimo",
+    "Departure Bay",
+    "Duke Point",
+    "Tsawwassen",
+    "Vancouver Island",
+    "ferry check-in",
+    "ferry reservations"
   ],
   "icon": "route",
   "url": "/ferryrecord/",
@@ -37,7 +44,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "BC Ferries reports cover traffic, route finances and contract fees. Nova Scotia releases and budgets cover historical ferry service and maintenance. Sailing guides link to operators. Optional BC lookup uses an unofficial feed.",
+    "detail": "BC Ferries reports, terminal rules, Nova Scotia releases and operator links. Journey times are estimates. Optional departure lookups use an unofficial feed.",
     "cadence": "Weekly",
     "probes": [
       {

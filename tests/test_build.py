@@ -93,6 +93,22 @@ class BuildTests(unittest.TestCase):
         self.assertIn('../routes/08/',page)
         self.assertIn('route-finances/?route=08#compare',(dist/'routes/08/index.html').read_text())
 
+    def test_nanaimo_planner_has_discovery_links_and_assets(self):
+        build(self.root)
+        dist=self.root/'dist'
+        canonical='https://coolcode.ca/ferryrecord/nanaimo/'
+        page=(dist/'nanaimo/index.html').read_text()
+        self.assertIn(f'rel="canonical" href="{canonical}"',page)
+        self.assertIn('href="./nanaimo/"',(dist/'index.html').read_text())
+        for path in ('02','30','sailing-status'):
+            self.assertIn('href="../../nanaimo/"',(dist/'routes'/path/'index.html').read_text())
+        self.assertEqual([e.text for e in ElementTree.parse(dist/'sitemap.xml').findall('.//{*}loc')].count(canonical),1)
+        for asset in ('crossing.svg','preview.png','trip.css','trip.mjs','plan.mjs','board.mjs'):
+            self.assertTrue((dist/'nanaimo'/asset).is_file())
+        self.assertIn("hsb-travel",page)
+        for code in ('NAN-HSB','HSB-NAN','DUK-TSA','TSA-DUK'):
+            self.assertIn('current-conditions/'+code,page)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

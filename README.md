@@ -7,6 +7,7 @@ Explore [Nova Scotia ferry reports, budgets and repairs](https://coolcode.ca/fer
 ## Try it
 
 <!-- coolcode:guide -->
+Compare Nanaimo ferries with a booking. In the Langley example the Tsawwassen trip arrives 17 minutes earlier. Add 20 minutes of traffic. The Horseshoe Bay booking still fits with five minutes left, while Tsawwassen misses its cutoff.
 Select a passenger bar to see that quarter’s figures and the difference from a year earlier. Use Link to this quarter to share the selection. On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857.
 Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading.
 Search the ferry guide by port, province or highway. Try Highway 42 for the Riverhurst ferry or Caribou for the crossing to Prince Edward Island.
@@ -15,6 +16,15 @@ In Nova Scotia ferries, compare Petit Passage in 2018–19 and 2019–20. The co
 <!-- /coolcode:guide -->
 
 [Browse quarterly service figures by ferry route](https://coolcode.ca/ferryrecord/routes/). Each data build publishes the observation history, original source links and a project sitemap from the checked-in edition.
+
+## [Which Nanaimo ferry gets you there sooner?](https://coolcode.ca/ferryrecord/nanaimo/)
+
+Compare the two standard mainland crossings in either direction for a personal vehicle or individual foot passenger. The default example models a drive-up trip from Langley. [With a booking](https://coolcode.ca/ferryrecord/nanaimo/#booked) tests each option separately as if booked. [From Nanaimo](https://coolcode.ca/ferryrecord/nanaimo/#return) reverses the direction. All sample schedules, durations, queue times and road legs are illustrative. Replace them with your own, including any parking, unloading and transfers.
+
+- Check-in rules reviewed 22 December 2026. Check [Horseshoe Bay](https://www.bcferries.com/hsb-travel), [Departure Bay](https://www.bcferries.com/travel-boarding/terminal-directions-parking-food/nanaimo-departure-bay/NAN), [Tsawwassen](https://www.bcferries.com/travel-boarding/terminal-directions-parking-food/tsawwassen/TSA), [Duke Point](https://www.bcferries.com/travel-boarding/terminal-directions-parking-food/nanaimo-duke-point/DUK) and [individual foot passenger rules](https://www.bcferries.com/travel-boarding/foot-passenger-check-in) whenever policies or construction phases change. Update the checks in `web/nanaimo/plan.mjs`, static guide and tests together. The weekly report import does not revise these rules.
+- From Horseshoe Bay to Departure Bay, vehicles require advance booking and payment. The return still allows drive-up traffic. Booked vehicles use the posted 120–30 minute window on Route 02 and 60–30 on Route 30. Departure Bay recommends arriving 30–60 minutes ahead. Individual booked passengers on foot use the next-sailing kiosk window. On unbooked walk-ons at Horseshoe Bay we use a clearly labelled 30-minute planning target because the route-specific cutoff is unclear.
+- The model allows for an off-site wait if you reach the terminal before booking check-in opens. Add your queue minutes to that opening time or arrival, whichever is later. A replacement sailing needs its own booking assumption. A calculated arrival always assumes boarding, no cancellation and an on-time departure. There is no forecast of vehicle capacity or road traffic.
+- Check both routes requests the same optional feed as Today’s sailings. It keeps scheduled future entries dated today or tomorrow on the [coastal BC clock](https://news.gov.bc.ca/releases/2026CITZ0009-001073). A fresh observation must be no more than 30 minutes old. Choosing an entry copies its scheduled time and day only. Check actual dates and duration with BC Ferries. Personal times stay in memory, with no automatic sharing or storage. Copy and print include the displayed trip.
 
 ## Sources and interpretation
 

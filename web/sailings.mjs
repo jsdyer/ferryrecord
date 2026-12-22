@@ -1,4 +1,4 @@
-const endpoint = "https://bcferriesapi.ca/v2/capacity/";
+export const endpoint = "https://bcferriesapi.ca/v2/capacity/";
 const pacific = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Vancouver", year: "numeric", month: "2-digit", day: "2-digit",
 });
@@ -17,8 +17,7 @@ export function capacityReading(sailing, now = Date.now()) {
   return `${sailing.carFill}% shown filled`;
 }
 
-export function currentSailings(feed, code, now = Date.now()) {
-  const today = pacific.format(now);
+export function checkedRoute(feed, code, now = Date.now(), today = pacific.format(now)) {
   const route = feed.routes?.find(candidate => candidate.routeCode === code);
   const checked = Date.parse(route?.checkedAt);
   if (!route || route.dataStatus !== "available" || route.serviceDate !== today) {
@@ -27,7 +26,13 @@ export function currentSailings(feed, code, now = Date.now()) {
   if (feed.meta?.stale !== false || !Number.isFinite(checked) || now - checked > maxAge || checked - now > 60000) {
     throw new Error("The ferry feed has not reported a recent check. Use official current conditions below.");
   }
-  const sailings = route.sailings?.filter(row => row.serviceDate === today) ?? [];
+  if (!Array.isArray(route.sailings)) throw new Error("The ferry feed has no sailing list for this direction.");
+  return {checked, today, route};
+}
+
+export function currentSailings(feed, code, now = Date.now()) {
+  const {checked, today, route} = checkedRoute(feed, code, now);
+  const sailings = route.sailings.filter(row => row.serviceDate === today) ?? [];
   return { checked, today, sailings };
 }
 

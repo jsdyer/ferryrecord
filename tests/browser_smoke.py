@@ -9,6 +9,7 @@ import shutil
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright
+from browser_nanaimo import check as check_nanaimo
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -170,6 +171,9 @@ def main():
                 assert guide.locator("#figures-2022 tbody tr").count()==8
                 assert guide.locator("#maintenance summary").count()>=8
                 assert guide.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                guide.goto(root + "nanaimo/")
+                assert "paid for in advance" in guide.inner_text("#rules")
+                check_nanaimo(page, root, screenshots)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source records, filters, CSV download and mobile layout")

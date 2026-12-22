@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-CA" data-tool="ferryrecord">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Nanaimo ferry is faster? Horseshoe Bay vs Tsawwassen · Ferry Record</title>
+<meta name="description" content="Compare Vancouver–Nanaimo ferries in either direction. Add your drive, check-in, crossing and onward trip. Test a delay or a missed sailing.">
+<link rel="canonical" href="https://coolcode.ca/ferryrecord/nanaimo/">
+<meta property="og:title" content="Which Nanaimo ferry gets you there sooner?">
+<meta property="og:description" content="Compare two door-to-door trips via Departure Bay or Duke Point. See how traffic and booking deadlines change the answer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://coolcode.ca/ferryrecord/nanaimo/">
+<meta property="og:image" content="https://coolcode.ca/ferryrecord/nanaimo/preview.png">
+<meta property="og:image:alt" content="A ferry crossing the Strait of Georgia beneath sunlit coastal mountains">
+<meta name="theme-color" content="#0a3042">
+<link rel="icon" type="image/svg+xml" href="../ferry.svg">
+<link rel="stylesheet" href="trip.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Nanaimo ferry comparison","url":"https://coolcode.ca/ferryrecord/nanaimo/","description":"Compare the drive, check-in, sailing and arrival via Departure Bay and Duke Point in either direction.","applicationCategory":"TravelApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-CA","isPartOf":{"@type":"WebSite","name":"CoolCode","url":"https://coolcode.ca/"}}
+</script>
+<script type="module" src="trip.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#planner">Skip to comparison</a>
+<header><nav><a href="../">← Ferry Record</a><a href="#rules">Check-in rules</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav>
+<div class="hero">
+  <div><p class="over">Strait of Georgia &nbsp; / &nbsp; Routes 02 + 30</p>
+  <h1>Which Nanaimo ferry gets you there sooner?</h1>
+  <p>Compare Horseshoe Bay and Tsawwassen from door to door. Try a traffic delay, a later sailing or the trip back.</p></div>
+  <img src="crossing.svg" alt="" width="720" height="345">
+</div></header>
+<main>
+<noscript><p>Enable JavaScript to compare your trip. The booking rules, source links and worked example below are available without it.</p></noscript>
+<section id="planner" aria-label="Nanaimo ferry comparison" hidden>
+  <div class="presets" aria-label="Reset with an example" role="group"><b>Try a trip</b>
+    <button type="button" data-demo="drive">Langley · drive up</button>
+    <button type="button" data-demo="booked">With a booking</button>
+    <button type="button" data-demo="return">From Nanaimo</button>
+  </div>
+  <div class="summary">
+    <div role="status" aria-atomic="true">
+      <p id="scenario" class="over"></p>
+      <h2 id="answer"></h2>
+      <p id="explain"></p>
+    </div>
+    <div id="tracks"></div>
+    <div class="legend" aria-hidden="true"><span>To terminal</span><span>At terminal</span><span>Crossing</span><span>From dock</span></div>
+    <p class="warning" id="timing-note" hidden></p>
+    <p class="warning">Estimates assume an on-time sailing and space aboard. Verify bookings, changes and ticket sales with BC Ferries.</p>
+  </div>
+  <div class="inputs">
+    <div class="between"><h2>Plan your trip</h2><a href="#departures">Look up sailings ↓</a></div>
+    <p>Replace the examples with your own times. Use the scheduled departure, even if the boat is running late. All times are local to coastal BC.</p>
+    <div class="shared">
+      <label>Direction<select id="direction"><option value="island">To Nanaimo</option><option value="mainland">From Nanaimo</option></select></label>
+      <label>Travelling<select id="mode"><option value="vehicle">With a vehicle</option><option value="foot">On foot</option></select></label>
+      <label>Leave at<input type="time" id="start" required></label>
+      <label>Extra delay (min)<input type="number" min="0" max="360" id="delay" required></label>
+    </div>
+    <div class="mid"><label class="delay"><input id="traffic" type="checkbox"> Try 20 more minutes of traffic</label><span id="change-note"></span></div>
+  </div>
+  <div id="cards"></div>
+  <template id="ticket">
+    <article class="ticket">
+      <div class="name"><div class="over"></div><h3></h3><a class="operator" target="_blank" rel="noreferrer">BC Ferries departures</a></div>
+      <div class="controls">
+        <div class="pair">
+          <label>Scheduled sailing<input data-field="departure" type="time" required></label>
+          <label>Departure day<select data-field="day"><option value="0">Day I leave</option><option value="1">Next day</option></select></label>
+        </div>
+        <label class="check"><input type="checkbox" data-field="booked"><span>Use booked check-in</span></label>
+        <div class="pair">
+          <label>To terminal (min)<input data-field="before" type="number" min="0" max="720" required></label>
+          <label>At check-in (min)<input data-field="queue" type="number" min="0" max="360" required></label>
+          <label>Crossing (min)<input data-field="crossing" type="number" min="1" max="360" required></label>
+          <label>From dock (min)<input data-field="after" type="number" min="0" max="720" required></label>
+        </div>
+        <div class="replacement">
+          <label class="check"><input type="checkbox" data-field="useLater"> What if I miss this sailing?</label>
+          <div class="later" hidden>
+            <div class="pair">
+              <label>Try a later boat<input type="time" data-field="later" required></label>
+              <label>Departure day<select data-field="laterDay"><option value="0">Day I leave</option><option value="1">Next day</option></select></label>
+            </div>
+            <label class="check"><input type="checkbox" data-field="laterBooked"> Assume a new booking</label>
+            <p>Confirm a replacement and its crossing time yourself. Your original booking does not automatically carry over in this comparison.</p>
+          </div>
+        </div>
+      </div>
+      <div class="result"></div>
+    </article>
+  </template>
+  <p class="guide">Include the line, parking and ticket pickup in “At check-in”. Count unloading, connections and the trip to the final address in “From dock”. Road and connection times are yours to estimate.</p>
+  <div class="actions"><a href="#planner">↑ See comparison</a><button type="button" id="copy">Copy itinerary</button><button type="button" id="print">Print trip</button><span role="status" id="copy-note"></span></div>
+  <textarea aria-label="Itinerary for copying" id="manual-copy" rows="9" readonly hidden></textarea>
+  <section id="departures" aria-labelledby="live-heading">
+    <div class="between"><h2 id="live-heading">Upcoming departures</h2><button type="button" id="lookup">Check both routes</button></div>
+    <p>Optional lookup from the unofficial <a href="https://github.com/samuel-pratt/bc-ferries-api" rel="noreferrer">BC Ferries API</a>. Check the date, then choose a scheduled time. Reported vehicle fill cannot tell you whether you can board. The list can be incomplete.</p>
+    <label id="lookup-day" hidden>Use this as the day I leave<select id="day-zero"></select></label>
+    <p role="status" id="feed-note"></p>
+    <div id="board"></div>
+  </section>
+</section>
+<section id="rules" aria-labelledby="rules-heading">
+  <p class="over">BC Ferries guidance · Reviewed 22 December 2026</p>
+  <h2 id="rules-heading">Can I drive up without a booking?</h2>
+  <p><strong>From Horseshoe Bay to Departure Bay, vehicles must be booked and paid for in advance.</strong> The restriction is one-way during the <a href="https://www.bcferries.com/hsb-travel">terminal upgrades</a>. You can still walk on without a booking, space permitting.</p>
+  <div class="rules">
+    <article><h3>Horseshoe Bay ↔ Departure Bay</h3>
+      <p>For booked vehicles, the terminals list a check-in window of 120 to 30 minutes before sailing. Departure Bay recommends arriving 30 to 60 minutes before departure. Wait off site if you are early.</p>
+      <p>Going back from Departure Bay, unbooked vehicle sales close 5 minutes before departure. Unbooked foot sales there close 10 minutes before. At Horseshoe Bay, this planner uses a 30-minute target for unbooked walk-ons. Ask the operator for the actual deadline.</p>
+      <p><a href="https://www.bcferries.com/travel-boarding/terminal-directions-parking-food/horseshoe-bay/HSB">Horseshoe Bay</a> · <a href="https://www.bcferries.com/travel-boarding/terminal-directions-parking-food/nanaimo-departure-bay/NAN">Departure Bay</a></p>
+    </article>
+    <article><h3>Tsawwassen ↔ Duke Point</h3>
+      <p>Booked vehicles check in from 60 to 30 minutes before sailing. Without a booking, sales close 5 minutes before departure for vehicles and 10 minutes before for foot passengers.</p>
+      <p>For all four ports, booked individuals on foot can redeem a pass at the kiosk for the next sailing 60 to 30 minutes beforehand. See <a href="https://www.bcferries.com/travel-boarding/foot-passenger-check-in">foot passenger guidance</a> for exceptions.</p>
+      <p><a href="https://www.bcferries.com/travel-boarding/terminal-directions-parking-food/tsawwassen/TSA">Tsawwassen</a> · <a href="https://www.bcferries.com/travel-boarding/terminal-directions-parking-food/nanaimo-duke-point/DUK">Duke Point</a></p>
+    </article>
+  </div>
+  <p>These deadlines are limits. Allow extra time and follow the instructions on your booking. This planner covers standard personal vehicles and individual foot passengers. Other rules can apply for special fares, groups, commercial and oversized vehicles.</p>
+</section>
+<section class="reading">
+  <h2>Why a shorter crossing can take longer</h2>
+  <p>In the <a href="#booked" data-example="booked">booked example</a>, you leave Langley at 06:15. The 07:45 <a href="https://www.bcferries.com/current-conditions/TSA-DUK">Duke Point sailing</a> takes two hours. Add 30 minutes after landing and you arrive at 10:15. The 08:35 <a href="https://www.bcferries.com/current-conditions/HSB-NAN">Departure Bay sailing</a> takes 102 minutes. Add 15 minutes and you arrive at 10:32.</p>
+  <p>Traffic changes the result. Another 20 minutes on the road takes you past Tsawwassen’s booked cutoff, while you can still check in at Horseshoe Bay with five minutes left. These are illustrative journeys. Check actual departures in either direction, including <a href="https://www.bcferries.com/current-conditions/NAN-HSB">from Departure Bay</a> and <a href="https://www.bcferries.com/current-conditions/DUK-TSA">from Duke Point</a>.</p>
+  <h3>Before you leave</h3>
+  <p><a href="/highwayframe/">See BC highway cameras</a> · <a href="/roadpulse/">Check road reports</a> · <a href="/fuelwindow/city-trip-cost.html">Estimate fuel costs</a></p>
+  <h3>How busy are the routes?</h3>
+  <p>See historical passengers and vehicle capacity for <a href="../routes/02/">Route 02</a> or <a href="../routes/30/">Route 30</a>. Quarterly totals cannot predict space on a departure.</p>
+</section>
+</main>
+<footer><p>Times stay in this tab. The optional lookup requests the same feed for everyone and sends no trip inputs. Copy and print include the itinerary. Following an external link opens that site.</p><a href="../routes/sailing-status/">Find a different crossing</a> · <a href="../">Ferry Record</a> · <a href="https://github.com/jsdyer/ferryrecord">Source code</a></footer>
+</body></html>
