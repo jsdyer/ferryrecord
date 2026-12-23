@@ -8,6 +8,10 @@ p,.mast p{max-width:46rem}
 #basis{margin-bottom:0;color:#dbf4f7;font-size:.95rem}
 #checks:not(:empty){padding:.5rem 1.1rem;background:#fff1dc;color:#57360d;border-left:5px solid #b54d0e;font-size:.93rem}
 #checks p{margin:.35rem 0}
+#patterns{background:#edf6f5;color:var(--navy);padding:.8rem 1.15rem;font-size:.95rem}
+#patterns h3{margin:0;font-size:1.02rem}
+#patterns p{margin:.4rem 0 0}
+#pattern-lines{font-variant-numeric:tabular-nums}
 #chart-title{margin-bottom:.85rem}
 #ranking button{display:grid;grid-template-columns:9rem minmax(1rem,1fr) 6rem;align-items:center;gap:.5rem;width:100%;font-weight:500;font-size:.96rem;padding:.55rem .45rem;border:1px solid transparent;border-bottom-color:#dce7e8;background:white;color:var(--navy);text-align:left;font-variant-numeric:tabular-nums}
 #ranking button:hover{border-color:var(--sea)}

@@ -30,6 +30,21 @@ class NovaScotiaTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Traffic'):
             verify(self.data)
 
+    def test_archived_departures_keep_direction_and_gaps(self):
+        data = json.loads((ROOT / 'web/data/ns-service-patterns.json').read_text())
+        routes = data['crossings']
+        self.assertEqual(len(routes), 7)
+        self.assertNotIn('Pictou Island', routes)
+        self.assertEqual(routes['LaHave'][0]['minutes']['East LaHave'], [15, 45])
+        self.assertEqual(routes['Grand Passage'][0]['minutes']['Westport'], [15])
+        self.assertEqual(routes['Country Harbour'][1]['minutes']['West side'], [30])
+        self.assertEqual(routes['Tancook Island'][0]['roundTripsPerDay'], 4)
+        for groups in routes.values():
+            for entry in groups:
+                self.assertTrue(entry['service'])
+                for offsets in entry.get('minutes', {}).values():
+                    self.assertTrue(offsets and set(offsets) <= {0, 15, 30, 45})
+
     def test_source_disagreements_preserved(self):
         self.assertEqual([sum(r['opPassengers'] != r['passengers'] for r in rows) for rows in self.rows], [0,0,1,8])
         self.assertEqual(sum(r['opVehicles'] != r['vehicles'] for r in self.rows[3][:6]), 6)

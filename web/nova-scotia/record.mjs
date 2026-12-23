@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const { periods, sources } = JSON.parse($("reports").textContent);
+const { periods, sources, patterns } = JSON.parse($("reports").textContent);
 const routes = periods[0].rows;
 const integer = n => n == null ? "—" : n.toLocaleString("en-CA");
 const dollars = n => n == null ? "—" : "$" + integer(n);
@@ -117,6 +117,25 @@ function timeline(index, selected, metric) {
   $("history").tBodies[0].replaceChildren(...rows);
 }
 
+function servicePattern(name) {
+  const lines = $("pattern-lines");
+  lines.replaceChildren();
+  if (!patterns[name]) {
+    lines.append(node("p", name + " is absent from the seven provincial schedules in this edition."));
+    return;
+  }
+  for (const {service, minutes} of patterns[name]) {
+    const line = node("p", service);
+    if (minutes) {
+      for (const [terminal, offsets] of Object.entries(minutes)) {
+        const times = offsets.map(m => ":" + String(m).padStart(2, "0"));
+        line.append(node("br"), node("strong", terminal + " "), times.join(" and ") + " each hour");
+      }
+    }
+    lines.append(line);
+  }
+}
+
 function render(replace) {
   const year = $("period").value, id = $("crossing").value, metric = $("metric").value;
   const period = periods.find(p => p.year.startsWith(year));
@@ -124,6 +143,7 @@ function render(replace) {
   const row = period.rows[index];
   $("route-number").textContent = row.type + " · " + period.year;
   $("route-name").textContent = row.name;
+  servicePattern(row.name);
   $("traffic").replaceChildren(fact(integer(row.passengers), "Passengers"),
     fact(integer(row.vehicles), row.vehicles == null ? "Passenger service only" : "Vehicles"),
     fact(integer(row.voyages), "Voyages"));

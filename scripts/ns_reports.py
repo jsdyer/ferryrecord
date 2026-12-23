@@ -102,6 +102,11 @@ def rate_text(row, key):
 def build_operations(stage):
     data = json.loads((stage / 'data/ns-operations.json').read_text())
     verify(data)
+    archive = json.loads((stage / 'data/ns-service-patterns.json').read_text())
+    patterns = archive['crossings']
+    if archive['edition'] != '2023-09-26' or set(patterns) != set(CABLE + ISLAND) - {'Pictou Island'}:
+        raise ValueError('Review schedule edition and service coverage')
+    data['patterns'] = patterns
     periods = data['periods']
     urls = {key: meta['url'] for key, meta in data['sources'].items()}
     traffic = urls['traffic'] + '#page=2'

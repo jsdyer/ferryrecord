@@ -1,0 +1,33 @@
+{
+  "source": "https://data.novascotia.ca/Roads-Driving-and-Transport/Ferry-Schedules/7izn-s679",
+  "edition": "2023-09-26",
+  "credit": "Contains information licensed under the Open Government Licence – Nova Scotia.",
+  "licence": "https://support.novascotia.ca/services/open-data-portal-licence",
+  "scope": "Archived schedule descriptions only. Minutes are offsets after each hour. Check current schedules with Nova Scotia Public Works.",
+  "crossings": {
+    "Englishtown": [
+      {"service": "On demand, 24 hours a day."}
+    ],
+    "Little Narrows": [
+      {"service": "On demand, 24 hours a day."}
+    ],
+    "Country Harbour": [
+      {"service": "July–September, 8 am to 6 pm", "minutes": {"East side": [0, 30], "West side": [15, 45]}},
+      {"service": "July–September after 6 pm and October–June", "minutes": {"East side": [0], "West side": [30]}},
+      {"service": "The archive gives no summer pattern before 8 am."}
+    ],
+    "LaHave": [
+      {"service": "Daytime", "minutes": {"LaHave": [0, 30], "East LaHave": [15, 45]}},
+      {"service": "On call from 11 pm to 7 am."}
+    ],
+    "Petit Passage": [
+      {"service": "24 hours on demand, with these listed departures", "minutes": {"Tiverton": [0], "East Ferry": [30]}}
+    ],
+    "Grand Passage": [
+      {"service": "24 hours on demand, with these listed departures", "minutes": {"Freeport": [0], "Westport": [15]}}
+    ],
+    "Tancook Island": [
+      {"service": "Four round trips daily. The archive refers to a separate timetable for departure times.", "roundTripsPerDay": 4}
+    ]
+  }
+}
