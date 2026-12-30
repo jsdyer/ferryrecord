@@ -8,6 +8,21 @@ from finance_pages import publish_finances
 from ns_reports import publish_ns
 
 
+# Same source note in the live quarter selector and the no-JavaScript route history.
+JERVIS_NOTE = (
+    '<strong>Why three round trips are missing from the cancellation table</strong>'
+    '<p>On October 14–16, 2025, the Jervis Inlet diversion added 40 minutes to each crossing. '
+    'BC Ferries dropped one round trip per day from the schedule without a cancellation code.</p>'
+    '<p>For the full year ended March 31, 2026, Route 07 recorded <strong>2 cancelled sailings '
+    'out of 5,770 scheduled</strong>. These are one-way sailings. The three round trips '
+    'are outside that count.</p>'
+    '<small>' + link('https://bcferrycommission.ca/download/annual-report-to-the-commission-fy2026/',
+                     'Annual report to the Commission') + ' · Tables on pp. 27 and 29 · '
+    + link('https://www.bcferries.com/web_image/h31/h10/9097429057566.pdf#page=48',
+           'Diversion note, PDF p. 48') + '</small>'
+)
+
+
 def number(value):
     if value is None:
         return "Unreported"
@@ -33,6 +48,11 @@ def publish_profiles(stage, tool):
                 for report, row in history]
         body = table("Reported service by quarter", ["Quarter ending", "Passengers", "Actual round trips",
                      "Vehicle capacity (AEQ)", "Vehicles carried (AEQ)", "Deck utilization (%)"], rows)
+        if code == "07":
+            quarter = urlencode({"route": code, "quarter": "2025-12-31"})
+            body = ('<aside class="feature" id="jervis-note">' + JERVIS_NOTE + '<p>'
+                    + link(tool["url"] + "?" + quarter, "Explore October–December 2025 on Route 07")
+                    + '</p></aside>' + body)
         body += ('<p>AEQ means automobile equivalents. A larger vehicle uses more deck space than one car. '
                  'Reported utilization describes the quarter as a whole. A trip count can include half a round trip.</p>')
         body += '<p>' + link(tool["url"] + "?" + urlencode({"route": code}), "Compare quarters for this route") + '</p>'

@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#092e46" />
     <link rel="icon" type="image/svg+xml" href="./ferry.svg" />
     <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./app.mjs?v=fees1"></script>
+    <script type="module" src="./app.mjs?v={{APP_VERSION}}"></script>
     <script type="module" src="./sailings.mjs"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ferryrecord/">
@@ -50,7 +50,10 @@
                 <p>Quarterly passenger total divided by reported round trips. This combines both directions. It cannot tell you how full a particular sailing was. Choose a year to inspect its source figures.</p>
               </section>
             </div>
-            <div class="ticket-foot"><a id="route-finance" href="./route-finances/">Earnings and fees</a><a id="share">Link to this quarter</a><a href="#history-title">All measures ↓</a></div>
+            <aside class="feature" id="jervis-note" hidden>{{JERVIS_NOTE}}</aside>
+            <div class="ticket-foot"><a id="route-finance" href="./route-finances/">Earnings and fees</a><a id="share">Link to this quarter</a><a href="#history-title">All measures ↓</a>
+              <a id="jervis-link" href="./routes/07/#jervis-note" hidden>October 2025 diversion and cancellation counts</a>
+            </div>
           </div>
           <div class="trends">
             <h2>Passengers by quarter</h2>

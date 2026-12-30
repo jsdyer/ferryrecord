@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
-from profiles import publish_profiles
+from profiles import JERVIS_NOTE, publish_profiles
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -75,6 +76,8 @@ def build(root=ROOT):
             if placeholder not in page:
                 raise ValueError(f"Missing template placeholder: {placeholder}")
             page = page.replace(placeholder, escape(tool[key], quote=True))
+        page = page.replace("{{JERVIS_NOTE}}", JERVIS_NOTE)
+        page = page.replace("{{APP_VERSION}}", sha256((stage / "app.mjs").read_bytes()).hexdigest()[:16])
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         publish_profiles(stage, tool)

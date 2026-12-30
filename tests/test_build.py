@@ -82,6 +82,21 @@ class BuildTests(unittest.TestCase):
             Icons().feed(page.read_text())
             self.assertEqual(icons, [(dist / "ferry.svg").resolve()], str(page))
 
+    def test_diversion_note_links_the_affected_quarter_and_year_end_report(self):
+        build(self.root)
+        dist = self.root / "dist"
+        profile = (dist / "routes/07/index.html").read_text()
+        home = (dist / "index.html").read_text()
+        for html in (profile, home):
+            self.assertIn("October 14–16, 2025", html)
+            self.assertIn("full year ended March 31, 2026", html)
+            self.assertIn("2 cancelled sailings out of 5,770 scheduled", html)
+            self.assertIn("annual-report-to-the-commission-fy2026/", html)
+            self.assertIn("9097429057566.pdf#page=48", html)
+        self.assertIn("?route=07&amp;quarter=2025-12-31", profile)
+        self.assertNotIn("Jervis Inlet", (dist / "routes/08/index.html").read_text())
+        self.assertRegex(home, r'app\.mjs\?v=[0-9a-f]{16}"')
+
     def test_finance_page_index_and_route_links(self):
         build(self.root)
         dist=self.root/'dist'

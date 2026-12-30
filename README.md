@@ -83,6 +83,10 @@ The PEI guide calculates check-in and approximate arrival from a visitor-entered
 
 The live panel sends a GET request to the [unofficial BC Ferries API](https://github.com/samuel-pratt/bc-ferries-api) only when the visitor clicks the lookup button. It reads one public capacity feed and selects the direction locally. Stale readings, missing capacity and past sailings show as unavailable. The panel links directly to the operator’s current conditions for safety notices, availability and planning.
 
+## Route 07 and the October 2025 diversion
+
+The [Earls Cove–Saltery Bay history](https://coolcode.ca/ferryrecord/routes/07/#jervis-note) and the [October–December 2025 selection](https://coolcode.ca/ferryrecord/?route=07&quarter=2025-12-31) share a note on the Jervis Inlet diversion. In the [FY2026 annual report](https://bcferrycommission.ca/download/annual-report-to-the-commission-fy2026/), compare the annual minimum on p. 23 with the one-way sailing totals on pp. 27 and 29 and the Route 07 explanation on p. 48. The three round trips omitted from the schedule have no cancellation codes. Keep them separate from the two cancelled sailings in the annual table. Quarterly totals and CSV exports retain the operator’s figures.
+
 ## Annual route finances and cancellation reductions
 
 [Which BC Ferries routes make money?](https://coolcode.ca/ferryrecord/route-finances/) links the operating histories to the [annual report to the Commissioner](https://www.bcferries.com/in-the-community/resources) by the operator's two-digit route number. Use `?route=30&year=2026#compare` or `?route=10&trips=1#penalty`. Browser selections and CSV generation are local. The build publishes a canonical, indexed page with readable tables and per-route PDF links even without JavaScript.

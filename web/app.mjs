@@ -88,6 +88,9 @@ try {
     link.hash = "";
     byId("route-finance").href = "./route-finances/?route=" + code + "#compare";
     byId("share").href = link.href;
+    const diversion = code === "07" && selected.end === "2025-12-31";
+    byId("jervis-note").hidden = !diversion;
+    byId("jervis-link").hidden = code !== "07" || diversion;
     for (const button of byId("bars").children) {
       button.setAttribute("aria-pressed", String(button.value === selected.end));
       button.classList.toggle("previous", button.value === past?.end);
