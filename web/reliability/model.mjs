@@ -9,6 +9,42 @@ export const timing = route => ["10", "11", "28"].includes(route) ? "arrival" : 
 export const causes = ["Crew", "Mechanical", "Other", "Weather"];
 export const previousYear = end => String(Number(end.slice(0, 4)) - 1) + end.slice(4);
 
+// Commission reports use ten cause categories. Do not guess how those
+// translate into the four categories in the operator's Sailing Statistics.
+const detailColumns = ["crew", "emergency", "safety", "terminal_dock", "terminal_mechanical",
+  "vessel_maintenance", "vessel_mechanical", "weather", "traffic", "other"];
+export const detailedCauses = detailColumns.map(key => key.replaceAll("_", " "));
+const count = n => Number.isSafeInteger(n) && n >= 0;
+const rate = (n, d) => Math.round(n * 1000 / d) / 10;
+function addCommission(report, ids, records) {
+  const {url, end, pages, rows, columns, totals} = report;
+  const expected = [...detailColumns, "cancelled", "scheduled", "sailed", "on_time", "delayed", "on_time_pct"];
+  if (url !== "https://bcferrycommission.ca/bc-ferries-quarterly-reports-ending-june-30-2026/" ||
+      end !== "2026-06-30" || records.has(end) || columns.join() !== expected.join() ||
+      Object.keys(rows).sort().join() !== ids.join() ||
+      !["scheduled", "cancelled", "timing", "notes", "glossary"].every(k => count(pages[k]) && pages[k])) {
+    throw Error("Unknown Commission report or columns");
+  }
+  const entries = new Map();
+  const sums = Array(columns.length - 1).fill(0);
+  for (const [id, values] of Object.entries(rows)) {
+    const details = values.slice(0, detailColumns.length);
+    const [cancelled, scheduled, sailed, onTimeCount, delayed, onTime] = values.slice(details.length);
+    if (values.length !== columns.length || !values.slice(0,-1).every(count) || !sailed ||
+        details.reduce((n, v) => n + v, 0) !== cancelled || cancelled + sailed !== scheduled ||
+        onTimeCount + delayed !== sailed || rate(onTimeCount, sailed) !== onTime) {
+      throw Error("Commission route figures do not reconcile");
+    }
+    sums.forEach((sum,i) => { sums[i] = sum + values[i]; });
+    entries.set(id, {id, end, cancelled, scheduled, sailed, onTimeCount, delayed, onTime, details,
+      breakdown:null, cancelledPct:rate(cancelled, scheduled), pages, cancellationsURL:url, timingURL:url});
+  }
+  if (sums.join() !== totals.slice(0,-1).join() || rate(totals[13], totals[12]) !== totals.at(-1)) {
+    throw Error("Commission fleet totals do not reconcile");
+  }
+  records.set(end, entries);
+}
+
 export function compile(data) {
   const records = new Map();
   const ids = Object.keys(data.names).sort();
@@ -16,7 +52,6 @@ export function compile(data) {
     throw Error("Unexpected reliability fields");
   }
   const percentage = n => Number.isFinite(n) && n >= 0 && n <= 100;
-  const count = n => Number.isSafeInteger(n) && n >= 0;
   for (const report of data.reports) {
     const {pdf, ends, totals, rows} = report;
     if (!/^https:\/\/www\.bcferries\.com\/web_image\/[\w/-]+\.pdf$/.test(pdf) ||
@@ -44,6 +79,7 @@ export function compile(data) {
       records.set(end, byRoute);
     }
   }
+  if (data.commission) addCommission(data.commission, ids, records);
   const covered = [...records.keys()].sort();
   if (!covered.length) throw Error("No quarters");
   const ends = [];
@@ -71,11 +107,17 @@ export function difference(current, prior) {
 export function csvRows({names, ends, records}, id) {
   return [["route", "crossing", "quarter_end", "coverage", "cancelled_sailings",
     "crew", "mechanical", "other", "weather", "cancelled_pct", "on_time_pct",
-    "timing_basis", "cancellations_source", "timing_source"],
+    "timing_basis", "cancellations_source", "timing_source",
+    "cancelled_pct_basis", "scheduled", "sailed", "on_time", "delayed", "commission_pdf_pages",
+    ...detailColumns.map(key => "commission_" + key)],
     ...ends.map(end => {
       const quarter = records.get(end), r = quarter?.get(id);
       const status = r ? "reported" : quarter ? "route absent" : "quarter absent";
       return [id, names[id], end, status, r?.cancelled, ...(r?.breakdown ?? Array(4).fill(null)),
-        r?.cancelledPct, r?.onTime, r?.onTime == null ? null : timing(id), r?.cancellationsURL, r?.timingURL];
+        r?.cancelledPct, r?.onTime, r?.onTime == null ? null : timing(id), r?.cancellationsURL, r?.timingURL,
+        !r ? null : r.details ? "calculated from counts" : "reported",
+        r?.scheduled, r?.sailed, r?.onTimeCount, r?.delayed,
+        r?.pages ? "scheduled " + r.pages.scheduled + ", cancelled " + r.pages.cancelled + ", timing " + r.pages.timing : null,
+        ...(r?.details ?? Array(detailColumns.length).fill(null))];
     })];
 }

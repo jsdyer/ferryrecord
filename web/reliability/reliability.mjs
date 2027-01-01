@@ -1,5 +1,5 @@
 import { byId, choices, downloadCsv, element, sourceLink } from "../ui.mjs";
-import { causes, compile, csvRows, difference, period, previousYear, timing } from "./model.mjs";
+import { causes, detailedCauses, compile, csvRows, difference, period, previousYear, timing } from "./model.mjs";
 
 const pct = n => n === null ? "—" : n.toFixed(1) + "%";
 const select = byId("route"), quarter = byId("period");
@@ -33,6 +33,16 @@ function renderSummary(data, id, end) {
   text("timing", r.onTime === null ? "The older cancellation reports have no on-time figures."
     : "On time measures " + timing(id) + " within ten minutes of schedule, among sailings that ran.");
   text("change", difference(r, records.get(previousYear(end))?.get(id)));
+  if (r.details) {
+    const list = r.details.flatMap((n,i) => n ? [n + " " + detailedCauses[i]] : []);
+    if (list.length) chart.append(element("p", "Cancellations by cause · " + list.join(", ")));
+    chart.append(element("p", "Rate calculated from " + r.scheduled.toLocaleString("en-CA") +
+      " scheduled sailings. This report uses ten cause categories. The CSV keeps all ten."));
+    if (id === "22") chart.append(element("p", "During repairs at Denman East, 18 direct Hornby Island–Buckley Bay round trips counted toward Route 22 core service. See p. " + r.pages.notes + "."));
+    links.append(sourceLink("BC Ferries quarterly report", r.cancellationsURL), " · PDF pp. " +
+      r.pages.scheduled + "–" + r.pages.cancelled + " and " + r.pages.timing);
+    return;
+  }
   const bar = element("div"), key = element("div");
   bar.className = "segments";
   bar.setAttribute("aria-hidden", "true");
