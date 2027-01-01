@@ -87,6 +87,7 @@ try {
     link.search = new URLSearchParams({route: code, quarter: selected.end});
     link.hash = "";
     byId("route-finance").href = "./route-finances/?route=" + code + "#compare";
+    byId("route-reliability").href = "./reliability/" + link.search;
     byId("share").href = link.href;
     const diversion = code === "07" && selected.end === "2025-12-31";
     byId("jervis-note").hidden = !diversion;

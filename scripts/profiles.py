@@ -61,6 +61,7 @@ def publish_profiles(stage, tool):
                  + link(q["url"] + "#page=" + str(q["tripPage"]), "BC Ferries round trips and vehicle equivalents")
                  + ' · ' + link(q["url"] + "#page=" + str(q["paxPage"]), "BC Ferries passenger counts") + '</p>')
         body += '<p>' + link('../../route-finances/?route='+code+'#compare', 'See annual revenue, funding and earnings on Route '+code) + ' · ' + link('../../route-finances/?route='+code+'#penalty','Cancellation fee schedule') + '</p>'
+        body += '<p>' + link('../../reliability/?route=' + code, 'Cancellations and on-time performance on Route ' + code) + '</p>'
         if code == '08':
             body += '<p>' + link(tool["url"] + "#bowen", "Read the historical Bowen Island passenger-only service records") + '</p>'
         if code in {"02", "30"}:
@@ -75,4 +76,4 @@ def publish_profiles(stage, tool):
     publish(stage, tool, "routes", "BC Ferries passenger counts and round trips by route",
             "Choose a route for the operator’s quarterly passenger counts, round trips and vehicle capacity figures.", records,
             guide=("sailing-status", "Find ferry schedules and operator updates by crossing"),
-            extra_urls=publish_guides(stage, tool) + ["https://coolcode.ca" + tool["url"] + "nanaimo/", finance_url, publish_ns(stage, tool), "https://coolcode.ca" + tool["url"]])
+            extra_urls=publish_guides(stage, tool) + ["https://coolcode.ca" + tool["url"] + "nanaimo/", "https://coolcode.ca" + tool["url"] + "reliability/", finance_url, publish_ns(stage, tool), "https://coolcode.ca" + tool["url"]])

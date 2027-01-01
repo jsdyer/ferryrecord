@@ -97,6 +97,17 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("Jervis Inlet", (dist / "routes/08/index.html").read_text())
         self.assertRegex(home, r'app\.mjs\?v=[0-9a-f]{16}"')
 
+    def test_reliability_page_and_routes(self):
+        build(self.root)
+        dist = self.root / "dist"
+        url = "https://coolcode.ca/ferryrecord/reliability/"
+        urls = [n.text for n in ElementTree.parse(dist / "sitemap.xml").findall(".//{*}loc")]
+        self.assertEqual(urls.count(url), 1)
+        self.assertIn(f'rel="canonical" href="{url}"', (dist / "reliability/index.html").read_text())
+        self.assertIn('href="./reliability/"', (dist / "index.html").read_text())
+        for code in json.loads((dist / "data/reliability.json").read_text())["names"]:
+            self.assertIn("reliability/?route=" + code, (dist / "routes" / code / "index.html").read_text())
+
     def test_finance_page_index_and_route_links(self):
         build(self.root)
         dist=self.root/'dist'

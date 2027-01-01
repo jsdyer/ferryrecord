@@ -44,7 +44,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "BC Ferries reports, terminal rules, Nova Scotia releases and operator links. Journey times are estimates. Optional departure lookups use an unofficial feed.",
+    "detail": "BC Ferries reports with manually reviewed reliability data, terminal rules, Nova Scotia releases and operator links. Journey times are estimates. Optional departure lookups use an unofficial feed.",
     "cadence": "Weekly",
     "probes": [
       {
