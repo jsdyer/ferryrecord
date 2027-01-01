@@ -120,6 +120,15 @@ def main():
                 assert page.locator(".crossing-clock dd").all_inner_texts() == ["11:05", "11:15", "13:00"]
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.goto(root + "routes/sailing-status/")
+                page.get_by_label("Province", exact=True).select_option("BC")
+                page.get_by_label("Terminal, crossing or highway").fill("Hullo")
+                assert page.inner_text("#crossing-count") == "1 crossing"
+                page.locator('#crossing-list a[href="#hullo"]').click()
+                assert page.url.endswith("/routes/sailing-status/#hullo")
+                assert "two one-way tickets" in page.inner_text("#hullo")
+                assert page.locator('#hullo a[href="https://hullo.com/current-conditions/"]').count() == 1
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.get_by_label("Terminal, crossing or highway").fill("")
                 page.get_by_label("Province", exact=True).select_option("NS")
                 assert page.locator("#crossing-count").inner_text() == "3 crossings"
                 page.get_by_role("button", name="Clear filters").click()
@@ -194,6 +203,9 @@ def main():
                 assert guide.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 guide.goto(root + "nanaimo/")
                 assert "paid for in advance" in guide.inner_text("#rules")
+                guide.locator('a[href="../routes/sailing-status/#hullo"]').click()
+                assert guide.url.endswith("/routes/sailing-status/#hullo")
+                assert "100 Port Way" in guide.inner_text("#hullo")
                 check_nanaimo(page, root, screenshots)
                 page.set_viewport_size({"width":1280,"height":950})
                 page.goto(root + "?route=08&quarter=2026-06-30")
